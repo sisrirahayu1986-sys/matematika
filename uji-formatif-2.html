@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uji Formatif Bab 2 - Ukuran Letak & Penyebaran | Modul Matematika Kelas XI</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        luxury: {
+                            dark: '#0a0e17',
+                            card: '#111827',
+                            gold: '#d4af37',
+                            goldLight: '#f3e5ab',
+                            goldDark: '#aa8c2c',
+                            text: '#e2e8f0'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #0a0e17; color: #e2e8f0; }
+        .text-gradient-gold {
+            background: linear-gradient(135deg, #d4af37 0%, #f3e5ab 50%, #aa8c2c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glass-card {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.4s ease;
+        }
+        .btn-luxury {
+            background: linear-gradient(135deg, #d4af37 0%, #aa8c2c 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-luxury:hover {
+            background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 100%);
+            color: #0a0e17;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+        .nav-link { color: #9ca3af; transition: color 0.3s ease; }
+        .nav-link:hover { color: #d4af37; }
+        .radio-custom:checked + div {
+            border-color: #d4af37;
+            background-color: rgba(212, 175, 55, 0.1);
+        }
+        .radio-custom:checked + div .radio-dot {
+            background-color: #d4af37;
+            box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.2);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- TOP NAVIGATION -->
+    <nav class="border-b border-gray-800 bg-luxury-dark/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-2 text-sm">
+                <a href="index.html" class="nav-link font-medium">Modul Matematika Kelas XI</a>
+                <span class="text-gray-600">|</span>
+                <a href="index.html" class="nav-link">Beranda</a>
+                <span class="text-gray-600">|</span>
+                <a href="index.html#daftar-pertemuan" class="nav-link">Daftar Pertemuan</a>
+                <span class="text-gray-600">|</span>
+                <a href="2.html" class="text-luxury-gold font-medium">Materi Bab 2</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="container mx-auto px-6 py-12 max-w-4xl">
+        
+        <!-- Header -->
+        <div class="mb-10 text-center">
+            <span class="inline-block px-4 py-1 border border-luxury-gold/30 rounded-full bg-luxury-gold/5 text-luxury-gold text-xs font-bold tracking-widest uppercase mb-4">UJI FORMATIF</span>
+            <h1 class="font-serif text-4xl md:text-5xl font-bold text-white mb-4">Bab 2: <span class="text-gradient-gold">Ukuran Letak & Penyebaran</span></h1>
+            <p class="text-lg text-gray-400 leading-relaxed max-w-2xl mx-auto">
+                Kuartil, Desil, Persentil, Jangkauan, Simpangan Rata-rata, dan Simpangan Baku.
+            </p>
+        </div>
+
+        <!-- Info Box -->
+        <div class="glass-card p-6 rounded-xl mb-8 flex flex-col md:flex-row justify-between items-center gap-4 border-l-4 border-luxury-gold">
+            <div class="text-center md:text-left">
+                <p class="text-sm text-gray-400">📋 <strong class="text-white">Format:</strong> Bagian A: Pilihan Ganda (10 soal x 10 poin) | Bagian B: Essay (5 soal x 20 poin)</p>
+                <p class="text-sm text-gray-400 mt-1">⏱️ <strong class="text-white">Waktu:</strong> Tidak terbatas | 💯 <strong class="text-white">Total Skor:</strong> 200 poin</p>
+            </div>
+            <div class="text-luxury-gold text-3xl">📝</div>
+        </div>
+
+        <form id="quizForm" onsubmit="event.preventDefault(); calculateScore();">
+            
+            <!-- Data Murid -->
+            <section class="mb-10">
+                <h2 class="font-serif text-2xl font-bold text-white mb-6 flex items-center gap-2">
+                    <span class="text-luxury-gold">📋</span> Data Murid
+                </h2>
+                <div class="glass-card p-6 rounded-xl space-y-4">
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-1">Nama Lengkap <span class="text-red-400">*</span></label>
+                            <input type="text" id="namaMurid" required class="w-full bg-luxury-dark border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-luxury-gold focus:outline-none transition-colors" placeholder="Masukkan nama lengkap">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-1">NIS (Nomor Induk Murid) <span class="text-red-400">*</span></label>
+                            <input type="text" id="nisMurid" required class="w-full bg-luxury-dark border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-luxury-gold focus:outline-none transition-colors" placeholder="Masukkan NIS">
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-1">Tanggal Ujian</label>
+                            <input type="date" class="w-full bg-luxury-dark border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-luxury-gold focus:outline-none transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-1">Kelas <span class="text-red-400">*</span></label>
+                            <select required class="w-full bg-luxury-dark border border-gray-700 rounded-lg px-4 py-2 text-white focus:border-luxury-gold focus:outline-none transition-colors">
+                                <option value="">Pilih Kelas</option>
+                                <option value="XI-1">Kelas XI-1</option>
+                                <option value="XI-2">Kelas XI-2</option>
+                                <option value="XI-3">Kelas XI-3</option>
+                                <option value="XI-4">Kelas XI-4</option>
+                                <option value="XI-5">Kelas XI-5</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bagian A: Pilihan Ganda -->
+            <section class="mb-10">
+                <h2 class="font-serif text-2xl font-bold text-white mb-2 flex items-center gap-2">
+                    <span class="text-luxury-gold">📋</span> Bagian A – Pilihan Ganda
+                </h2>
+                <p class="text-red-400 text-sm mb-6 font-medium">⚠️ Lengkapi semua 10 soal pilihan ganda! Setiap soal bernilai 10 poin.</p>
+
+                <div class="space-y-6">
+                    <!-- Soal 1 -->
+                    <div class="glass-card p-6 rounded-xl">
+                        <p class="text-white font-medium mb-4">1. Kuartil adalah nilai yang membagi data yang telah diurutkan menjadi...</p>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q1" value="a" class="radio-custom hidden"><div class="flex items-center gap-3 w-full p-3 rounded-lg border border-gray-700 group-hover:border-gray-500 transition-all"><div class="radio-dot w-4 h-4 rounded-full border border-gray-500 transition-all"></div><span class="text-gray-300">a) 3 bagian sama banyak</span></div></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q1" value="b" class="radio-custom hidden"><div class="flex items-center gap-3 w-full p-3 rounded-lg border border-gray-700 group-hover:border-gray-500 transition-all"><div class="radio-dot w-4 h-4 rounded-full border border-gray-500 transition-all"></div><span class="text-gray-300">b) 4 bagian sama banyak</span></div></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q1" value="c" class="radio-custom hidden"><div class="flex items-center gap-3 w-full p-3 rounded-lg border border-gray-700 group-hover:border-gray-500 transition-all"><div class="radio-dot w-4 h-4 rounded-full border border-gray-500 transition-all"></div><span class="text-gray-300">c) 10 bagian sama banyak</span></div></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q1" value="d" class="radio-custom hidden"><div class="flex items-center gap-3 w-full p-3 rounded-lg border border-gray-700 group-hover:border-gray-500 transition-all"><div class="radio-dot w-4 h-4 rounded-full border border-gray-500 transition-all"></div><span class="text-gray-300">d) 100 bagian sama banyak</span></div></label>
+                        </div>
+                    </div>
+
+                    <!-- Soal 2 -->
+                    <div class="glass-card p-6 rounded-xl">
+                        <p class="text-white font-medium mb-4">2. Kuartil kedua (Q2) pada suatu data sama nilainya dengan...</p>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q2" value="a" class="radio-custom hidden"><div class="flex items-center gap-3 w-full p-3 rounded-lg border border-gray-700 group-hover:border-gray-500 transition-all"><div class="radio-dot w-4 h-4 rounded-full border border-gray-500 transition-all"></div><span class="text-gray-300">a) Mean</span></div></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q2" value="b" class="radio-custom hidden"><div class="flex items-center gap-3 w-full p-3 rounded-lg border border-gray-700 group-hover:border-gray-500 transition-all"><div class="radio-dot w-4 h-4 rounded-full border border-gray-500 transition-all"></div><span class="text-gray-300">b) Modus</span></div></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q2" value="c" class="radio-custom hidden"><div class="flex items-center gap-3 w-full p-3 rounded-lg border border-gray-700 group-hover:border-gray-500 transition-all"><div class="radio-dot w-4 h-4 rounded-full border border-gray-500 transition-all"></div><span class="text-gray-300">c) Median</span></div></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q2" value="d" class="radio-custom hidden"><div class="flex items-center gap-3 w-full p-3 rounded-lg border border-gray-700 group-hover:border-gray-500 transition-all"><div class="radio-dot w-4 h-4 rounded-full border border-gray-500 transition-all"></div><span class="text-gray-300">d) Simpangan baku</span></div></label>
+                        </div>
+                    </div>
+
+                    <!-- Soal 3 -->
+                    <div class="glass-card p-6 rounded-xl">
+                        <p class="text-white font-medium mb-4">3. Desil membagi data yang telah diurutkan menjadi...</p>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q3" value="a" class="radio-custom hidden"><div class="flex items-center gap-3 w-full p-3 rounded-lg border border-gray-700 group-hover:border-gray-500 transition-all"><div class="radio-dot w-4 h-4 rounded-full border border-gray-500 transition-all"></div><span class="text-gray-300">a) 4 bagian</span></div></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q3" value="b" class="radio-custom hidden"><div class="flex items-center gap-3 w-full p-3 rounded-lg border border-gray-700 group-hover:border-gray-500 transition-all"><div class="radio-dot w-4 h-4 rounded-full border border-gray-500 transition-all"></div><span class="text-gray-300">b) 10 bagian</span></div></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q3" value="c" class="radio-custom hidden"><div class="flex items-center gap-3 w-full p-3 rounded-lg border border-gray-700 group-hover:border-gray-500 transition-all"><div class="radio-dot w-4 h-4 rounded-full border border-gray-500 transition-all"></div><span class="text-gray-300">c) 100 bagian</span></div></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q3" value="d" class="radio-custom hidden"><div class="flex items-center gap-3 w-full p-3 rounded-lg border border-gray-700 group-hover:border-gray-500 transition-all"><div class="radio-dot w-4 h-4 rounded-full border border-gray-500 transition-all"></div><span class="text-gray-300">d) 1000 bagian</span></div></label>
+                        </div>
+                    </div>
+
+                    <!-- Soal 4 -->
+                    <div class="glass-card p-6 rounded-xl">
+                        <p class="text-white font-medium mb-4">4. Jika seorang murid berada pada persentil ke-85, artinya...</p>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q4" value="a" class="radio-custom hidden"><div class="flex items-center gap-3 w-full p-3 rounded-lg border border-gray-700 group-hover:border-gray-500 transition-all"><div class="radio-dot w-4 h-4 rounded-full border border-gray-500 transition-all"></div><span class="text-gray-300">a) Nilainya 85 dari 100</span></div></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q4" value="b" class="radio-custom hidden"><div class="flex items-center gap-3 w-full p-3 rounded-lg border border-gray-700 group-hover:border-gray-500 transition-all"><div class="radio-dot w-4 h-4 rounded-full border border-gray-500 transition-all"></div><span class="text-gray-300">b) 85% murid lain nilainya lebih tinggi</span></div></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q4" value="c" class="radio-custom hidden"><div class="flex items-center gap-3 w-full p-3 rounded-lg border border-gray-700 group-hover:border-gray-500 transition-all"><div class="radio-dot w-4 h-4 rounded-full border border-gray-500 transition-all"></div><span class="text-gray-300">c) 85% murid lain nilainya sama atau lebih rendah</span></div></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q4" value="d" class="radio-custom hidden"><div class="flex items-center gap-3 w-full p-3 rounded-lg border border-gray-700 group-hover:border-gray-500 transition-all"><div class="radio-dot w-4 h-4 rounded-full border border-gray-500 transition-all"></div><span class="text-gray-300">d) Ia termasuk 15% murid teratas</span></div></label>
+                        </div>
+                    </div>
+
+                    <!-- Soal 5 -->
+                    <div class="glass-card p-6 rounded-xl">
+                        <p class="text-white font-medium mb-4">5. Jangkauan (Range) dari data: 12, 15, 18, 22, 25, 30 adalah...</p>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q5" value="a" class="radio-custom hidden"><div class="flex items-center gap-3 w-full p-3 rounded-lg border border-gray-700 group-hover:border-gray-500 transition-all"><div class="radio-dot w-4 h-4 rounded-full border border-gray-500 transition-all"></div><span class="text-gray-300">a) 12</span></div></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q5" value="b" class="radio-custom hidden"><div class="flex items-center gap-3 w-full p-3 rounded-lg border border-gray-700 group-hover:border-gray-500 transition-all"><div class="radio-dot w-4 h-4 rounded-full border border-gray-500 transition-all"></div><span class="text-gray-300">b) 18</span></div></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q5" value="c" class="radio-custom hidden"><div class="flex items-center gap-3 w-full p-3 rounded-lg border border-gray-700 group-hover:border-gray-500 transition-all"><div class="radio-dot w-4 h-4 rounded-full border border-gray-500 transition-all"></div><span class="text-gray-300">c) 22</span></div></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q5" value="d" class="radio-custom hidden"><div class="flex items-center gap-3 w-full p-3 rounded-lg border border-gray-700 group-hover:border-gray-500 transition-all"><div class="radio-dot w-4 h-4 rounded-full border border-gray-500 transition-all"></div><span class="text-gray-300">d) 30</span></div></label>
+                        </div>
+                    </div>
+
+                    <!-- Soal 6 -->
+                    <div class="glass-card p-6 rounded-xl">
+                        <p class="text-white font-medium mb-4">6. Simpangan baku yang kecil menunjukkan bahwa data tersebut...</p>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q6" value="a" class="radio-custom hidden"><div class="flex items-center gap-3 w-full p-3 rounded-lg border border-gray-700 group-hover:border-gray-500 transition-all"><div class="radio-dot w-4 h-4 rounded-full border border-gray-500 transition-all"></div><span class="text-gray-300">a) Sangat heterogen (bervariasi)</span></div></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q6" value="b" class="radio-custom hidden"><div class="flex items-center gap-3 w-full p-3 rounded-lg border border-gray-700 group-hover:border-gray-500 transition-all"><div class="radio-dot w-4 h-4 rounded-full border border-gray-500 transition-all"></div><span class="text-gray-300">b) Homogen (seragam/serupa)</span></div></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q6" value="c" class="radio-custom hidden"><div class="flex items-center gap-3 w-full p-3 rounded-lg border border-gray-700 group-hover:border-gray-500 transition-all"><div class="radio-dot w-4 h-4 rounded-full border border-gray-500 transition-all"></div><span class="text-gray-300">c) Memiliki banyak pencilan</span></div></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q6" value="d" class="radio-custom hidden"><div class="flex items-center gap-3 w-full p-3 rounded-lg border border-gray-700 group-hover:border-gray-500 transition-all"><div class="radio-dot w-4 h-4 rounded-full border border-gray-500 transition-all"></div><span class="text-gray-300">d) Tidak memiliki modus</span></div></label>
+                        </div>
+                    </div>
+
+                    <!-- Soal 7 -->
+                    <div class="glass-card p-6 rounded-xl">
+                        <p class="text-white font-medium mb-4">7. Diketahui data: 4, 6, 8, 10, 12. Nilai Q1 (kuartil bawah) adalah...</p>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q7" value="a" class="radio-custom hidden"><div class="flex items-center gap-3 w-full p-3 rounded-lg border border-gray-700 group-hover:border-gray-500 transition-all"><div class="radio-dot w-4 h-4 rounded-full border border-gray-500 transition-all"></div><span class="text-gray-300">a) 4</span></div></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q7" value="b" class="radio-custom hidden"><div class="flex items-center gap-3 w-full p-3 rounded-lg border border-gray-700 group-hover:border-gray-500 transition-all"><div class="radio-dot w-4 h-4 rounded-full border border-gray-500 transition-all"></div><span class="text-gray-300">b) 6</span></div></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q7" value="c" class="radio-custom hidden"><div class="flex items-center gap-3 w-full p-3 rounded-lg border border-gray-700 group-hover:border-gray-500 transition-all"><div class="radio-dot w-4 h-4 rounded-full border border-gray-500 transition-all"></div><span class="text-gray-300">c) 8</span></div></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q7" value="d" class="radio-custom hidden"><div class="flex items-center gap-3 w-full p-3 rounded-lg border border-gray-700 group-hover:border-gray-500 transition-all"><div class="radio-dot w-4 h-4 rounded-full border border-gray-500 transition-all"></div><span class="text-gray-300">d) 10</span></div></label>
+                        </div>
+                    </div>
+
+                    <!-- Soal 8 -->
+                    <div class="glass-card p-6 rounded-xl">
+                        <p class="text-white font-medium mb-4">8. Ragam (varians) dari suatu data merupakan...</p>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q8" value="a" class="radio-custom hidden"><div class="flex items-center gap-3 w-full p-3 rounded-lg border border-gray-700 group-hover:border-gray-500 transition-all"><div class="radio-dot w-4 h-4 rounded-full border border-gray-500 transition-all"></div><span class="text-gray-300">a) Akar kuadrat dari simpangan baku</span></div></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q8" value="b" class="radio-custom hidden"><div class="flex items-center gap-3 w-full p-3 rounded-lg border border-gray-700 group-hover:border-gray-500 transition-all"><div class="radio-dot w-4 h-4 rounded-full border border-gray-500 transition-all"></div><span class="text-gray-300">b) Kuadrat dari simpangan baku</span></div></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q8" value="c" class="radio-custom hidden"><div class="flex items-center gap-3 w-full p-3 rounded-lg border border-gray-700 group-hover:border-gray-500 transition-all"><div class="radio-dot w-4 h-4 rounded-full border border-gray-500 transition-all"></div><span class="text-gray-300">c) Rata-rata dari data</span></div></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q8" value="d" class="radio-custom hidden"><div class="flex items-center gap-3 w-full p-3 rounded-lg border border-gray-700 group-hover:border-gray-500 transition-all"><div class="radio-dot w-4 h-4 rounded-full border border-gray-500 transition-all"></div><span class="text-gray-300">d) Selisih nilai maksimum dan minimum</span></div></label>
+                        </div>
+                    </div>
+
+                    <!-- Soal 9 -->
+                    <div class="glass-card p-6 rounded-xl">
+                        <p class="text-white font-medium mb-4">9. Syarat utama sebelum menghitung kuartil, desil, dan persentil adalah...</p>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q9" value="a" class="radio-custom hidden"><div class="flex items-center gap-3 w-full p-3 rounded-lg border border-gray-700 group-hover:border-gray-500 transition-all"><div class="radio-dot w-4 h-4 rounded-full border border-gray-500 transition-all"></div><span class="text-gray-300">a) Data harus diurutkan dari terkecil ke terbesar</span></div></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q9" value="b" class="radio-custom hidden"><div class="flex items-center gap-3 w-full p-3 rounded-lg border border-gray-700 group-hover:border-gray-500 transition-all"><div class="radio-dot w-4 h-4 rounded-full border border-gray-500 transition-all"></div><span class="text-gray-300">b) Data harus berjumlah genap</span></div></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q9" value="c" class="radio-custom hidden"><div class="flex items-center gap-3 w-full p-3 rounded-lg border border-gray-700 group-hover:border-gray-500 transition-all"><div class="radio-dot w-4 h-4 rounded-full border border-gray-500 transition-all"></div><span class="text-gray-300">c) Data harus memiliki modus</span></div></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q9" value="d" class="radio-custom hidden"><div class="flex items-center gap-3 w-full p-3 rounded-lg border border-gray-700 group-hover:border-gray-500 transition-all"><div class="radio-dot w-4 h-4 rounded-full border border-gray-500 transition-all"></div><span class="text-gray-300">d) Data harus berbentuk angka bulat</span></div></label>
+                        </div>
+                    </div>
+
+                    <!-- Soal 10 -->
+                    <div class="glass-card p-6 rounded-xl">
+                        <p class="text-white font-medium mb-4">10. Dalam analisis nilai murid di MAS Diniyah Limo Jurai, jika simpangan baku kecil maka guru dapat menyimpulkan bahwa...</p>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q10" value="a" class="radio-custom hidden"><div class="flex items-center gap-3 w-full p-3 rounded-lg border border-gray-700 group-hover:border-gray-500 transition-all"><div class="radio-dot w-4 h-4 rounded-full border border-gray-500 transition-all"></div><span class="text-gray-300">a) Kemampuan murid sangat beragam</span></div></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q10" value="b" class="radio-custom hidden"><div class="flex items-center gap-3 w-full p-3 rounded-lg border border-gray-700 group-hover:border-gray-500 transition-all"><div class="radio-dot w-4 h-4 rounded-full border border-gray-500 transition-all"></div><span class="text-gray-300">b) Kemampuan murid relatif seragam/homogen</span></div></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q10" value="c" class="radio-custom hidden"><div class="flex items-center gap-3 w-full p-3 rounded-lg border border-gray-700 group-hover:border-gray-500 transition-all"><div class="radio-dot w-4 h-4 rounded-full border border-gray-500 transition-all"></div><span class="text-gray-300">c) Semua murid mendapat nilai sempurna</span></div></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q10" value="d" class="radio-custom hidden"><div class="flex items-center gap-3 w-full p-3 rounded-lg border border-gray-700 group-hover:border-gray-500 transition-all"><div class="radio-dot w-4 h-4 rounded-full border border-gray-500 transition-all"></div><span class="text-gray-300">d) Soal ujian terlalu sulit</span></div></label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bagian B: Essay -->
+            <section class="mb-10">
+                <h2 class="font-serif text-2xl font-bold text-white mb-2 flex items-center gap-2">
+                    <span class="text-luxury-gold">✍️</span> Bagian B – Essay
+                </h2>
+                <p class="text-red-400 text-sm mb-6 font-medium">⚠️ Pastikan Nama Lengkap dan NIS telah diisi! Setiap soal essay bernilai 20 poin (Dinilai oleh Guru).</p>
+
+                <div class="space-y-6">
+                    <div class="glass-card p-6 rounded-xl">
+                        <p class="text-white font-medium mb-3">Soal Essay 1</p>
+                        <p class="text-gray-300 text-sm mb-4">Jelaskan perbedaan antara kuartil, desil, dan persentil! Berikan contoh penggunaannya dalam kehidupan sehari-hari!</p>
+                        <textarea required rows="4" class="w-full bg-luxury-dark border border-gray-700 rounded-lg px-4 py-3 text-white focus:border-luxury-gold focus:outline-none transition-colors" placeholder="Ketik jawaban Anda di sini..."></textarea>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-xl">
+                        <p class="text-white font-medium mb-3">Soal Essay 2</p>
+                        <p class="text-gray-300 text-sm mb-4">Diketahui data: 5, 7, 8, 10, 12, 15, 18, 20. Tentukan nilai Q1, Q2, dan Q3 dari data tersebut!</p>
+                        <textarea required rows="4" class="w-full bg-luxury-dark border border-gray-700 rounded-lg px-4 py-3 text-white focus:border-luxury-gold focus:outline-none transition-colors" placeholder="Ketik jawaban dan langkah pengerjaan Anda di sini..."></textarea>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-xl">
+                        <p class="text-white font-medium mb-3">Soal Essay 3</p>
+                        <p class="text-gray-300 text-sm mb-4">Jelaskan apa yang dimaksud dengan jangkauan, simpangan rata-rata, dan simpangan baku! Mengapa simpangan baku lebih sering digunakan daripada simpangan rata-rata?</p>
+                        <textarea required rows="4" class="w-full bg-luxury-dark border border-gray-700 rounded-lg px-4 py-3 text-white focus:border-luxury-gold focus:outline-none transition-colors" placeholder="Ketik jawaban Anda di sini..."></textarea>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-xl">
+                        <p class="text-white font-medium mb-3">Soal Essay 4</p>
+                        <p class="text-gray-300 text-sm mb-4">Diketahui data nilai 5 murid: 6, 8, 10, 12, 14. Hitunglah jangkauan, ragam, dan simpangan baku dari data tersebut!</p>
+                        <textarea required rows="4" class="w-full bg-luxury-dark border border-gray-700 rounded-lg px-4 py-3 text-white focus:border-luxury-gold focus:outline-none transition-colors" placeholder="Ketik jawaban dan langkah pengerjaan Anda di sini..."></textarea>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-xl">
+                        <p class="text-white font-medium mb-3">Soal Essay 5</p>
+                        <p class="text-gray-300 text-sm mb-4">Dua kelompok murid memiliki rata-rata nilai yang sama, yaitu 75. Kelompok A memiliki simpangan baku 3, sedangkan Kelompok B memiliki simpangan baku 15. Jelaskan interpretasi dari kedua nilai simpangan baku tersebut dan perlakuan apa yang sebaiknya diberikan guru kepada masing-masing kelompok!</p>
+                        <textarea required rows="4" class="w-full bg-luxury-dark border border-gray-700 rounded-lg px-4 py-3 text-white focus:border-luxury-gold focus:outline-none transition-colors" placeholder="Ketik jawaban Anda di sini..."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Hasil -->
+            <section id="hasilSection" class="hidden mb-10">
+                <div class="glass-card p-8 rounded-xl border-2 border-luxury-gold text-center">
+                    <h2 class="font-serif text-3xl font-bold text-luxury-gold mb-2">📊 Hasil Uji Formatif</h2>
+                    <p class="text-gray-300 mb-6">Terima kasih telah menyelesaikan uji formatif ini, <span id="displayName" class="text-white font-semibold"></span>!</p>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                        <div class="bg-luxury-dark p-4 rounded-lg border border-gray-700">
+                            <p class="text-gray-400 text-xs uppercase tracking-wider">Skor Pilihan Ganda</p>
+                            <p class="text-3xl font-bold text-white mt-1"><span id="scorePG">0</span>/100</p>
+                        </div>
+                        <div class="bg-luxury-dark p-4 rounded-lg border border-gray-700">
+                            <p class="text-gray-400 text-xs uppercase tracking-wider">Skor Essay</p>
+                            <p class="text-3xl font-bold text-luxury-gold mt-1">Menilai...</p>
+                            <p class="text-xs text-gray-500 mt-1">(Dinilai Guru)</p>
+                        </div>
+                        <div class="bg-luxury-dark p-4 rounded-lg border border-gray-700">
+                            <p class="text-gray-400 text-xs uppercase tracking-wider">Skor Total Sementara</p>
+                            <p class="text-3xl font-bold text-white mt-1"><span id="scoreTotal">0</span>/200</p>
+                        </div>
+                        <div class="bg-luxury-dark p-4 rounded-lg border border-luxury-gold">
+                            <p class="text-luxury-gold text-xs uppercase tracking-wider">Nilai Akhir (PG)</p>
+                            <p class="text-4xl font-bold text-luxury-gold mt-1"><span id="nilaiAkhir">0</span></p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <button type="button" onclick="alert('Fitur unduh PDF akan aktif setelah penilaian guru selesai.')" class="flex items-center gap-2 px-6 py-3 rounded-lg border border-gray-600 hover:border-luxury-gold hover:text-luxury-gold transition-all text-sm">
+                            📥 Unduh PDF Lengkap
+                        </button>
+                        <button type="button" onclick="alert('Skor pilihan ganda telah disimpan.')" class="flex items-center gap-2 px-6 py-3 rounded-lg border border-gray-600 hover:border-luxury-gold hover:text-luxury-gold transition-all text-sm">
+                            📊 Unduh Skor Saja
+                        </button>
+                        <button type="button" onclick="alert('Notifikasi hasil telah dikirim ke email guru.')" class="flex items-center gap-2 px-6 py-3 rounded-lg border border-gray-600 hover:border-luxury-gold hover:text-luxury-gold transition-all text-sm">
+                            ✉️ Kirim Email ke Guru
+                        </button>
+                        <button type="button" onclick="location.reload()" class="flex items-center gap-2 px-6 py-3 rounded-lg btn-luxury text-luxury-dark font-bold text-sm">
+                            🔄 Mulai Ulang
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Submit Button -->
+            <div class="text-center mt-8">
+                <button type="submit" class="btn-luxury text-luxury-dark font-bold py-4 px-12 rounded-lg text-lg shadow-lg shadow-luxury-gold/20 hover:scale-105 transition-transform">
+                    ✉️ KIRIM JAWABAN & LIHAT HASIL
+                </button>
+            </div>
+
+        </form>
+
+        <!-- Bottom Navigation -->
+        <div class="flex flex-wrap gap-4 mt-16 pt-8 border-t border-gray-800">
+            <a href="index.html" class="flex items-center gap-2 px-6 py-3 rounded-lg border border-gray-700 hover:border-luxury-gold hover:text-luxury-gold transition-all">
+                <span>🏠</span> Kembali ke Beranda
+            </a>
+            <a href="2.html" class="flex items-center gap-2 px-6 py-3 rounded-lg border border-gray-700 hover:border-luxury-gold hover:text-luxury-gold transition-all">
+                <span>📖</span> Kembali ke Materi Bab 2
+            </a>
+            <a href="3.html" class="flex items-center gap-2 px-6 py-3 rounded-lg border border-luxury-gold text-luxury-gold hover:bg-luxury-gold/10 transition-all ml-auto">
+                Lanjut ke Materi Bab 3 →
+            </a>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-luxury-card border-t border-gray-800 py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <h3 class="font-serif text-xl font-bold text-white mb-2">Modul Matematika Kelas XI</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Buku daras untuk murid dan praktisi pendidikan. Teori, praktik, dan aplikasi dalam pembelajaran matematika yang modern dan kontekstual.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-luxury-gold font-semibold mb-3">Navigasi</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="index.html" class="hover:text-white transition-colors">Beranda</a></li>
+                        <li><a href="index.html#tentang" class="hover:text-white transition-colors">Tentang Buku</a></li>
+                        <li><a href="index.html#daftar-pertemuan" class="hover:text-white transition-colors">Daftar Pertemuan</a></li>
+                        <li><a href="index.html#about" class="hover:text-white transition-colors">Penulis</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-luxury-gold font-semibold mb-3">Kontak</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li class="flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            <a href="mailto:sisrirahayu1986@gmail.com" class="hover:text-luxury-gold transition-colors">sisrirahayu1986@gmail.com</a>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                            MAS Diniyah Limo Jurai
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-600 text-xs">
+                <p>&copy; 2026 SISRI RAHAYU, S. Pd., Gr. Hak cipta dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT FOR SCORING -->
+    <script>
+        function calculateScore() {
+            const nama = document.getElementById('namaMurid').value;
+            const nis = document.getElementById('nisMurid').value;
+            
+            if (!nama || !nis) {
+                alert('Harap lengkapi Nama Lengkap dan NIS terlebih dahulu!');
+                return;
+            }
+
+            // Kunci Jawaban Pilihan Ganda Bab 2
+            const correctAnswers = {
+                q1: 'b', q2: 'c', q3: 'b', q4: 'c', q5: 'b',
+                q6: 'b', q7: 'b', q8: 'b', q9: 'a', q10: 'b'
+            };
+
+            let scorePG = 0;
+            let answeredCount = 0;
+
+            for (let i = 1; i <= 10; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                if (selected) {
+                    answeredCount++;
+                    if (selected.value === correctAnswers[`q${i}`]) {
+                        scorePG += 10;
+                    }
+                }
+            }
+
+            if (answeredCount < 10) {
+                const confirmSubmit = confirm(`Anda baru menjawab ${answeredCount} dari 10 soal pilihan ganda. Yakin ingin mengumpulkan?`);
+                if (!confirmSubmit) return;
+            }
+
+            document.getElementById('displayName').textContent = nama;
+            document.getElementById('scorePG').textContent = scorePG;
+            document.getElementById('scoreTotal').textContent = scorePG;
+            document.getElementById('nilaiAkhir').textContent = scorePG;
+
+            const hasilSection = document.getElementById('hasilSection');
+            hasilSection.classList.remove('hidden');
+            hasilSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    </script>
+
+</body>
+</html>

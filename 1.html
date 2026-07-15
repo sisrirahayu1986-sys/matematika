@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 1 - Statistika: Ukuran Pemusatan Data | Modul Matematika Kelas XI</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        luxury: {
+                            dark: '#0a0e17',
+                            card: '#111827',
+                            gold: '#d4af37',
+                            goldLight: '#f3e5ab',
+                            goldDark: '#aa8c2c',
+                            text: '#e2e8f0'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #0a0e17; color: #e2e8f0; }
+        .text-gradient-gold {
+            background: linear-gradient(135deg, #d4af37 0%, #f3e5ab 50%, #aa8c2c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glass-card {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.4s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.6);
+        }
+        .btn-luxury {
+            background: linear-gradient(135deg, #d4af37 0%, #aa8c2c 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-luxury:hover {
+            background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 100%);
+            color: #0a0e17;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+        .nav-link {
+            color: #9ca3af;
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover { color: #d4af37; }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- ========================================== -->
+    <!-- TOP NAVIGATION -->
+    <!-- ========================================== -->
+    <nav class="border-b border-gray-800 bg-luxury-dark/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-2 text-sm">
+                <a href="index.html" class="nav-link font-medium">Modul Matematika Kelas XI</a>
+                <span class="text-gray-600">|</span>
+                <a href="index.html" class="nav-link">Beranda</a>
+                <span class="text-gray-600">|</span>
+                <a href="index.html#daftar-pertemuan" class="nav-link">Daftar Pertemuan</a>
+                <span class="text-gray-600">|</span>
+                <a href="index.html#about" class="nav-link">Penulis</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========================================== -->
+    <!-- MAIN CONTENT -->
+    <!-- ========================================== -->
+    <main class="container mx-auto px-6 py-12 max-w-5xl">
+        
+        <!-- Header Bab -->
+        <div class="mb-10 text-center md:text-left">
+            <span class="inline-block px-4 py-1 border border-luxury-gold/30 rounded-full bg-luxury-gold/5 text-luxury-gold text-xs font-bold tracking-widest uppercase mb-4">BAB 1</span>
+            <h1 class="font-serif text-4xl md:text-5xl font-bold text-white mb-4">Statistika: <span class="text-gradient-gold">Ukuran Pemusatan Data</span></h1>
+            <p class="text-lg text-gray-400 leading-relaxed max-w-3xl">
+                Konsep dasar statistika, pengertian mean, median, modus, dan perannya dalam analisis data sehari-hari. Memahami esensi pengolahan data untuk pengambilan keputusan yang tepat dan berbasis bukti.
+            </p>
+        </div>
+
+        <!-- Quick Action Buttons -->
+        <div class="flex flex-wrap gap-4 mb-12">
+            <a href="index.html" class="flex items-center gap-2 px-6 py-3 rounded-lg border border-gray-700 hover:border-luxury-gold hover:text-luxury-gold transition-all">
+                <span>🏠</span> Beranda
+            </a>
+            <a href="uji-formatif-1.html" class="flex items-center gap-2 px-6 py-3 rounded-lg btn-luxury text-luxury-dark font-bold shadow-lg shadow-luxury-gold/20">
+                <span>📝</span> Uji Formatif Bab 1
+            </a>
+            <a href="2.html" class="flex items-center gap-2 px-6 py-3 rounded-lg border border-luxury-gold text-luxury-gold hover:bg-luxury-gold/10 transition-all ml-auto">
+                Bab Selanjutnya →
+            </a>
+        </div>
+
+        <!-- Section A -->
+        <section class="mb-12">
+            <h2 class="font-serif text-2xl font-bold text-luxury-gold mb-4 border-b border-gray-800 pb-2">A. Pengertian dan Hakikat Statistika</h2>
+            <p class="text-gray-300 leading-relaxed mb-4">
+                Statistika merupakan komponen sentral dalam matematika yang berfungsi sebagai pedoman dan arahan dalam proses pengolahan data. Secara etimologis, statistika berasal dari bahasa Latin <em>"status"</em> yang berarti negara atau kumpulan data. Dalam perspektif yang lebih komprehensif, statistika tidak hanya sekadar kumpulan angka, melainkan sebuah sistem yang dinamis yang mencakup:
+            </p>
+            <ul class="list-disc list-inside text-gray-300 space-y-2 ml-4 mb-6">
+                <li><strong class="text-white">Pengumpulan Data:</strong> Teknik memperoleh data melalui sensus, survei, atau observasi.</li>
+                <li><strong class="text-white">Penyajian Data:</strong> Mengorganisasikan data dalam bentuk tabel, diagram, atau grafik.</li>
+                <li><strong class="text-white">Analisis Data:</strong> Mengolah data untuk menemukan pola, ukuran pemusatan, dan penyebaran.</li>
+                <li><strong class="text-white">Interpretasi Data:</strong> Menarik kesimpulan yang bermakna dari hasil analisis.</li>
+            </ul>
+            <div class="glass-card p-6 rounded-xl border-l-4 border-luxury-gold">
+                <p class="text-sm text-gray-300 italic">
+                    <strong class="text-white block mb-2">Definisi Menurut Para Ahli:</strong>
+                    "Statistika adalah ilmu yang mempelajari cara pengumpulan, pengolahan, penyajian, dan analisis data serta cara pengambilan kesimpulan secara umum berdasarkan hasil penelitian yang tidak menyeluruh." (Sudijono, 2019)
+                </p>
+            </div>
+        </section>
+
+        <!-- Section B -->
+        <section class="mb-12">
+            <h2 class="font-serif text-2xl font-bold text-luxury-gold mb-4 border-b border-gray-800 pb-2">B. Fungsi dan Peran Statistika</h2>
+            <p class="text-gray-300 mb-4">Statistika memiliki beberapa fungsi strategis dalam dunia pendidikan dan kehidupan sehari-hari:</p>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div class="glass-card p-5 rounded-lg">
+                    <h4 class="text-white font-semibold mb-2">1. Fungsi Deskriptif</h4>
+                    <p class="text-sm text-gray-400">Menggambarkan atau mendeskripsikan data yang dikumpulkan tanpa menarik kesimpulan untuk populasi yang lebih luas (misal: rata-rata nilai kelas).</p>
+                </div>
+                <div class="glass-card p-5 rounded-lg">
+                    <h4 class="text-white font-semibold mb-2">2. Fungsi Inferensial</h4>
+                    <p class="text-sm text-gray-400">Menarik kesimpulan tentang karakteristik populasi berdasarkan data sampel yang dianalisis.</p>
+                </div>
+                <div class="glass-card p-5 rounded-lg">
+                    <h4 class="text-white font-semibold mb-2">3. Fungsi Prediktif</h4>
+                    <p class="text-sm text-gray-400">Memperkirakan atau memprediksi kejadian di masa mendatang berdasarkan pola data masa lalu.</p>
+                </div>
+                <div class="glass-card p-5 rounded-lg">
+                    <h4 class="text-white font-semibold mb-2">4. Fungsi Evaluasi</h4>
+                    <p class="text-sm text-gray-400">Menilai efektivitas suatu program atau metode pembelajaran berdasarkan data hasil yang terukur.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section C -->
+        <section class="mb-12">
+            <h2 class="font-serif text-2xl font-bold text-luxury-gold mb-4 border-b border-gray-800 pb-2">C. Ukuran Pemusatan Data: Mean (Rata-rata)</h2>
+            <p class="text-gray-300 leading-relaxed mb-4">
+                Mean adalah nilai rata-rata hitung dari sekumpulan data. Ukuran ini paling umum digunakan karena memperhitungkan seluruh nilai data yang ada.
+            </p>
+            <div class="bg-luxury-card p-6 rounded-xl border border-gray-700 mb-4">
+                <p class="text-center font-serif text-xl text-white mb-2">Rumus Mean Data Tunggal:</p>
+                <p class="text-center text-luxury-gold text-2xl font-bold">x̄ = (Σx) / n</p>
+                <p class="text-center text-sm text-gray-400 mt-2">Keterangan: Σx = jumlah seluruh data, n = banyak data</p>
+            </div>
+            <p class="text-gray-300 text-sm"><strong>Catatan:</strong> Mean sangat sensitif terhadap adanya data pencilan (<em>outlier</em>). Satu nilai yang ekstrem dapat menarik nilai rata-rata menjauh dari pemusatan data yang sebenarnya.</p>
+        </section>
+
+        <!-- Section D -->
+        <section class="mb-12">
+            <h2 class="font-serif text-2xl font-bold text-luxury-gold mb-4 border-b border-gray-800 pb-2">D. Ukuran Pemusatan Data: Median (Nilai Tengah)</h2>
+            <p class="text-gray-300 leading-relaxed mb-4">
+                Median adalah nilai tengah dari sekumpulan data yang telah diurutkan dari yang terkecil hingga terbesar. Median membagi data menjadi dua bagian yang sama besar.
+            </p>
+            <ul class="list-disc list-inside text-gray-300 space-y-2 ml-4">
+                <li>Jika <strong>n ganjil</strong>: Median adalah data ke-[(n + 1) / 2]</li>
+                <li>Jika <strong>n genap</strong>: Median adalah rata-rata dari data ke-(n / 2) dan data ke-[(n / 2) + 1]</li>
+            </ul>
+            <p class="text-gray-300 text-sm mt-4"><strong>Keunggulan:</strong> Median tidak terpengaruh oleh nilai-nilai ekstrem (pencilan), sehingga lebih representatif untuk data yang miring (skewed).</p>
+        </section>
+
+        <!-- Section E -->
+        <section class="mb-12">
+            <h2 class="font-serif text-2xl font-bold text-luxury-gold mb-4 border-b border-gray-800 pb-2">E. Ukuran Pemusatan Data: Modus (Nilai yang Sering Muncul)</h2>
+            <p class="text-gray-300 leading-relaxed mb-4">
+                Modus adalah nilai data yang paling sering muncul atau memiliki frekuensi tertinggi dalam suatu kumpulan data. 
+            </p>
+            <p class="text-gray-300 text-sm">Suatu data bisa memiliki satu modus (unimodal), dua modus (bimodal), lebih dari dua modus (multimodal), atau tidak memiliki modus sama sekali jika semua nilai frekuensinya sama.</p>
+        </section>
+
+        <!-- Section F: Studi Kasus -->
+        <section class="mb-12">
+            <h2 class="font-serif text-2xl font-bold text-luxury-gold mb-4 border-b border-gray-800 pb-2">F. Studi Kasus: Analisis Data di Lingkungan Sekolah</h2>
+            <div class="glass-card p-6 rounded-xl border-l-4 border-luxury-gold">
+                <p class="text-white font-semibold mb-3">📌 Kasus: Evaluasi Hasil Ujian Matematika Kelas XI</p>
+                <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                    Seorang guru di <strong>MAS Diniyah Limo Jurai</strong> mengumpulkan data nilai ujian matematika dari 10 siswa terpilih sebagai sampel: 
+                    <span class="text-luxury-gold font-mono">65, 70, 72, 75, 75, 78, 80, 82, 85, 95</span>.
+                </p>
+                <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                    <strong>Tugas Siswa:</strong> Hitunglah Mean, Median, dan Modus dari data tersebut! 
+                    <br><em>Penyelesaian:</em> 
+                    <br>1. <strong>Mean:</strong> (65+70+72+75+75+78+80+82+85+95) / 10 = 777 / 10 = <strong>77,7</strong>
+                    <br>2. <strong>Median:</strong> Data ke-5 dan ke-6 adalah 75 dan 78. Median = (75 + 78) / 2 = <strong>76,5</strong>
+                    <br>3. <strong>Modus:</strong> Nilai yang paling sering muncul adalah <strong>75</strong>.
+                </p>
+                <p class="text-gray-400 text-xs italic">
+                    Analisis: Nilai mean (77,7) sedikit lebih tinggi dari median (76,5) karena adanya nilai tinggi (95) yang menarik rata-rata ke atas. Namun, secara keseluruhan, pemusatan data berada di kisaran 76-77.
+                </p>
+            </div>
+        </section>
+
+        <!-- Tabel Perbandingan -->
+        <section class="mb-12">
+            <h2 class="font-serif text-2xl font-bold text-white mb-6 text-center">Tabel Perbandingan Ukuran Pemusatan Data</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse glass-card rounded-xl overflow-hidden">
+                    <thead>
+                        <tr class="bg-luxury-gold/10 border-b border-luxury-gold/30">
+                            <th class="py-4 px-6 text-luxury-gold font-serif text-lg">Aspek</th>
+                            <th class="py-4 px-6 text-white font-semibold">Mean</th>
+                            <th class="py-4 px-6 text-white font-semibold">Median</th>
+                            <th class="py-4 px-6 text-white font-semibold">Modus</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-300 text-sm">
+                        <tr class="border-b border-gray-800">
+                            <td class="py-4 px-6 font-medium text-white">Definisi</td>
+                            <td class="py-4 px-6">Rata-rata hitung dari seluruh data</td>
+                            <td class="py-4 px-6">Nilai tengah setelah data diurutkan</td>
+                            <td class="py-4 px-6">Nilai dengan frekuensi tertinggi</td>
+                        </tr>
+                        <tr class="border-b border-gray-800">
+                            <td class="py-4 px-6 font-medium text-white">Keunggulan</td>
+                            <td class="py-4 px-6">Mempertimbangkan semua nilai data</td>
+                            <td class="py-4 px-6">Tidak terpengaruh oleh pencilan (outlier)</td>
+                            <td class="py-4 px-6">Mudah ditentukan, cocok untuk data kategorik</td>
+                        </tr>
+                        <tr>
+                            <td class="py-4 px-6 font-medium text-white">Kelemahan</td>
+                            <td class="py-4 px-6">Sangat sensitif terhadap nilai ekstrem</td>
+                            <td class="py-4 px-6">Mengabaikan informasi dari nilai-nilai ekstrem</td>
+                            <td class="py-4 px-6">Tidak selalu unik, atau bisa tidak ada</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Poin Penting -->
+        <section class="mb-12">
+            <div class="bg-luxury-gold/5 border border-luxury-gold/20 rounded-xl p-8">
+                <h3 class="font-serif text-2xl font-bold text-luxury-gold mb-4 flex items-center gap-2">
+                    <span>💡</span> Poin Penting untuk Ujian
+                </h3>
+                <ul class="space-y-3 text-gray-300">
+                    <li class="flex items-start gap-3">
+                        <span class="text-luxury-gold mt-1">✓</span>
+                        <span>Pahami perbedaan mendasar antara mean, median, dan modus, serta kapan masing-masing ukuran paling tepat digunakan.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-luxury-gold mt-1">✓</span>
+                        <span>Kuasai rumus ukuran pemusatan data baik untuk data tunggal maupun data berkelompok.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-luxury-gold mt-1">✓</span>
+                        <span>Pahami cara mengidentifikasi pencilan (<em>outlier</em>) dan dampaknya terhadap nilai mean.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-luxury-gold mt-1">✓</span>
+                        <span>Bedakan dengan jelas antara statistika deskriptif (hanya menggambarkan) dan inferensial (menarik kesimpulan).</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-luxury-gold mt-1">✓</span>
+                        <span>Siapkan contoh konkret penerapan statistika dalam kasus nyata di lingkungan sekolah atau masyarakat.</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section G -->
+        <section class="mb-12">
+            <h2 class="font-serif text-2xl font-bold text-luxury-gold mb-4 border-b border-gray-800 pb-2">G. Relevansi dalam Kehidupan Sehari-hari</h2>
+            <p class="text-gray-300 leading-relaxed">
+                Pemahaman tentang ukuran pemusatan data sangat relevan bagi siswa dalam kehidupan sehari-hari. Mulai dari menghitung rata-rata pengeluaran mingguan, menganalisis tren nilai akademik berdasarkan NIS (Nomor Induk Siswa), hingga memahami berita atau jajak pendapat yang menyajikan data rata-rata. Kemampuan ini membentuk pola pikir kritis dan berbasis data (<em>data-driven mindset</em>) yang esensial di abad ke-21.
+            </p>
+        </section>
+
+        <!-- Bottom Navigation -->
+        <div class="flex flex-wrap gap-4 mt-16 pt-8 border-t border-gray-800">
+            <a href="index.html" class="flex items-center gap-2 px-6 py-3 rounded-lg border border-gray-700 hover:border-luxury-gold hover:text-luxury-gold transition-all">
+                <span>🏠</span> Kembali ke Beranda
+            </a>
+            <a href="uji-formatif-1.html" class="flex items-center gap-2 px-6 py-3 rounded-lg btn-luxury text-luxury-dark font-bold shadow-lg shadow-luxury-gold/20">
+                <span>✍️</span> Uji Formatif Bab 1
+            </a>
+            <a href="2.html" class="flex items-center gap-2 px-6 py-3 rounded-lg border border-luxury-gold text-luxury-gold hover:bg-luxury-gold/10 transition-all ml-auto">
+                Bab Selanjutnya →
+            </a>
+        </div>
+
+    </main>
+
+    <!-- ========================================== -->
+    <!-- FOOTER -->
+    <!-- ========================================== -->
+    <footer class="bg-luxury-card border-t border-gray-800 py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <h3 class="font-serif text-xl font-bold text-white mb-2">Modul Matematika Kelas XI</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Buku daras untuk siswa dan praktisi pendidikan. Teori, praktik, dan aplikasi dalam pembelajaran matematika yang modern dan kontekstual.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-luxury-gold font-semibold mb-3">Navigasi</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="index.html" class="hover:text-white transition-colors">Beranda</a></li>
+                        <li><a href="index.html#tentang" class="hover:text-white transition-colors">Tentang Buku</a></li>
+                        <li><a href="index.html#daftar-pertemuan" class="hover:text-white transition-colors">Daftar Pertemuan</a></li>
+                        <li><a href="index.html#about" class="hover:text-white transition-colors">Penulis</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-luxury-gold font-semibold mb-3">Kontak</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li class="flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            <a href="mailto:sisrirahayu1986@gmail.com" class="hover:text-luxury-gold transition-colors">sisrirahayu1986@gmail.com</a>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                            MAS Diniyah Limo Jurai
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-600 text-xs">
+                <p>&copy; 2026 SISRI RAHAYU, S. Pd., Gr. Hak cipta dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

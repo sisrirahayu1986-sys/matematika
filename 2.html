@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 2 - Statistika: Ukuran Letak & Penyebaran | Modul Matematika Kelas XI</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        luxury: {
+                            dark: '#0a0e17',
+                            card: '#111827',
+                            gold: '#d4af37',
+                            goldLight: '#f3e5ab',
+                            goldDark: '#aa8c2c',
+                            text: '#e2e8f0'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #0a0e17; color: #e2e8f0; }
+        .text-gradient-gold {
+            background: linear-gradient(135deg, #d4af37 0%, #f3e5ab 50%, #aa8c2c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glass-card {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.4s ease;
+        }
+        .glass-card:hover { border-color: rgba(212, 175, 55, 0.6); }
+        .btn-luxury {
+            background: linear-gradient(135deg, #d4af37 0%, #aa8c2c 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-luxury:hover {
+            background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 100%);
+            color: #0a0e17;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+        .nav-link { color: #9ca3af; transition: color 0.3s ease; }
+        .nav-link:hover { color: #d4af37; }
+        .formula-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.05) 0%, rgba(17, 24, 39, 0.9) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- TOP NAVIGATION -->
+    <nav class="border-b border-gray-800 bg-luxury-dark/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-2 text-sm">
+                <a href="index.html" class="nav-link font-medium">Modul Matematika Kelas XI</a>
+                <span class="text-gray-600">|</span>
+                <a href="index.html" class="nav-link">Beranda</a>
+                <span class="text-gray-600">|</span>
+                <a href="index.html#daftar-pertemuan" class="nav-link">Daftar Pertemuan</a>
+                <span class="text-gray-600">|</span>
+                <a href="index.html#about" class="nav-link">Penulis</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="container mx-auto px-6 py-12 max-w-5xl">
+        
+        <!-- Header Bab -->
+        <div class="mb-10 text-center md:text-left">
+            <span class="inline-block px-4 py-1 border border-luxury-gold/30 rounded-full bg-luxury-gold/5 text-luxury-gold text-xs font-bold tracking-widest uppercase mb-4">BAB 2</span>
+            <h1 class="font-serif text-4xl md:text-5xl font-bold text-white mb-4">Statistika: <span class="text-gradient-gold">Ukuran Letak & Penyebaran Data</span></h1>
+            <p class="text-lg text-gray-400 leading-relaxed max-w-3xl">
+                Konsep kuartil, desil, persentil, serta ukuran penyebaran data (jangkauan, simpangan rata-rata, dan simpangan baku). Memahami cara menganalisis posisi relatif suatu data dan seberapa bervariasi data tersebut tersebar.
+            </p>
+        </div>
+
+        <!-- Quick Action Buttons -->
+        <div class="flex flex-wrap gap-4 mb-12">
+            <a href="index.html" class="flex items-center gap-2 px-6 py-3 rounded-lg border border-gray-700 hover:border-luxury-gold hover:text-luxury-gold transition-all">
+                <span>🏠</span> Beranda
+            </a>
+            <a href="uji-formatif-2.html" class="flex items-center gap-2 px-6 py-3 rounded-lg btn-luxury text-luxury-dark font-bold shadow-lg shadow-luxury-gold/20">
+                <span>📝</span> Uji Formatif Bab 2
+            </a>
+            <a href="3.html" class="flex items-center gap-2 px-6 py-3 rounded-lg border border-luxury-gold text-luxury-gold hover:bg-luxury-gold/10 transition-all ml-auto">
+                Bab Selanjutnya →
+            </a>
+        </div>
+
+        <!-- Section A -->
+        <section class="mb-12">
+            <h2 class="font-serif text-2xl font-bold text-luxury-gold mb-4 border-b border-gray-800 pb-2">A. Pengertian Ukuran Letak Data</h2>
+            <p class="text-gray-300 leading-relaxed mb-4">
+                Ukuran letak data adalah nilai-nilu yang membagi sekumpulan data yang telah diurutkan menjadi beberapa bagian yang sama banyak. Ukuran ini membantu kita memahami <strong class="text-white">posisi relatif</strong> suatu nilai data di antara data-data lainnya.
+            </p>
+            <p class="text-gray-300 leading-relaxed mb-4">
+                Terdapat tiga jenis ukuran letak utama yang akan dipelajari:
+            </p>
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="glass-card p-5 rounded-lg">
+                    <h4 class="text-luxury-gold font-semibold mb-2">📊 Kuartil (Q)</h4>
+                    <p class="text-sm text-gray-400">Membagi data menjadi <strong class="text-white">4 bagian</strong> yang sama banyak.</p>
+                </div>
+                <div class="glass-card p-5 rounded-lg">
+                    <h4 class="text-luxury-gold font-semibold mb-2">📈 Desil (D)</h4>
+                    <p class="text-sm text-gray-400">Membagi data menjadi <strong class="text-white">10 bagian</strong> yang sama banyak.</p>
+                </div>
+                <div class="glass-card p-5 rounded-lg">
+                    <h4 class="text-luxury-gold font-semibold mb-2">📉 Persentil (P)</h4>
+                    <p class="text-sm text-gray-400">Membagi data menjadi <strong class="text-white">100 bagian</strong> yang sama banyak.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section B -->
+        <section class="mb-12">
+            <h2 class="font-serif text-2xl font-bold text-luxury-gold mb-4 border-b border-gray-800 pb-2">B. Kuartil (Q) - Pembagi Empat Data</h2>
+            <p class="text-gray-300 leading-relaxed mb-4">
+                Kuartil adalah nilai yang membagi data yang telah diurutkan menjadi empat bagian yang sama banyak. Terdapat tiga kuartil:
+            </p>
+            <ul class="list-disc list-inside text-gray-300 space-y-2 ml-4 mb-6">
+                <li><strong class="text-white">Q1 (Kuartil Bawah):</strong> 25% data berada di bawah nilai ini.</li>
+                <li><strong class="text-white">Q2 (Kuartil Tengah):</strong> Sama dengan Median, 50% data di bawahnya.</li>
+                <li><strong class="text-white">Q3 (Kuartil Atas):</strong> 75% data berada di bawah nilai ini.</li>
+            </ul>
+            <div class="formula-box p-6 rounded-xl mb-4">
+                <p class="text-center font-serif text-lg text-white mb-3">Rumus Kuartil Data Tunggal:</p>
+                <p class="text-center text-luxury-gold text-2xl font-bold">Qi = data ke-[i(n + 1) / 4]</p>
+                <p class="text-center text-sm text-gray-400 mt-3">Keterangan: i = 1, 2, 3 (nomor kuartil) | n = banyak data</p>
+            </div>
+            <div class="bg-luxury-card p-5 rounded-lg border-l-4 border-luxury-gold">
+                <p class="text-sm text-gray-300"><strong class="text-white">Contoh:</strong> Data: 3, 5, 7, 8, 10, 12, 15 (n = 7)<br>
+                Q1 = data ke-[1(7+1)/4] = data ke-2 = <strong class="text-luxury-gold">5</strong><br>
+                Q2 = data ke-[2(7+1)/4] = data ke-4 = <strong class="text-luxury-gold">8</strong><br>
+                Q3 = data ke-[3(7+1)/4] = data ke-6 = <strong class="text-luxury-gold">12</strong></p>
+            </div>
+        </section>
+
+        <!-- Section C -->
+        <section class="mb-12">
+            <h2 class="font-serif text-2xl font-bold text-luxury-gold mb-4 border-b border-gray-800 pb-2">C. Desil (D) & Persentil (P)</h2>
+            <p class="text-gray-300 leading-relaxed mb-4">
+                <strong class="text-white">Desil (Di)</strong> membagi data menjadi 10 bagian sama. <strong class="text-white">Persentil (Pi)</strong> membagi data menjadi 100 bagian sama. Persentil sering digunakan dalam pelaporan hasil tes standar (misal: "Anda berada di persentil 85" berarti Anda lebih baik dari 85% peserta lainnya).
+            </p>
+            <div class="grid md:grid-cols-2 gap-4 mb-4">
+                <div class="formula-box p-5 rounded-xl">
+                    <p class="text-center text-white font-semibold mb-2">Rumus Desil:</p>
+                    <p class="text-center text-luxury-gold text-xl font-bold">Di = data ke-[i(n + 1) / 10]</p>
+                    <p class="text-center text-xs text-gray-400 mt-2">i = 1, 2, ..., 9</p>
+                </div>
+                <div class="formula-box p-5 rounded-xl">
+                    <p class="text-center text-white font-semibold mb-2">Rumus Persentil:</p>
+                    <p class="text-center text-luxury-gold text-xl font-bold">Pi = data ke-[i(n + 1) / 100]</p>
+                    <p class="text-center text-xs text-gray-400 mt-2">i = 1, 2, ..., 99</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section D -->
+        <section class="mb-12">
+            <h2 class="font-serif text-2xl font-bold text-luxury-gold mb-4 border-b border-gray-800 pb-2">D. Ukuran Penyebaran Data</h2>
+            <p class="text-gray-300 leading-relaxed mb-4">
+                Ukuran penyebaran (dispersi) menggambarkan <strong class="text-white">seberapa bervariasi</strong> atau menyebar data tersebut. Dua kumpulan data bisa memiliki mean yang sama, tetapi penyebarannya sangat berbeda.
+            </p>
+            <div class="space-y-4">
+                <!-- Jangkauan -->
+                <div class="glass-card p-5 rounded-lg">
+                    <h4 class="text-white font-semibold mb-2">1. Jangkauan (Range / J)</h4>
+                    <p class="text-sm text-gray-400 mb-3">Selisih antara nilai data terbesar dan terkecil.</p>
+                    <div class="bg-luxury-dark p-3 rounded border border-luxury-gold/20">
+                        <p class="text-center text-luxury-gold text-lg font-bold">J = Xmax − Xmin</p>
+                    </div>
+                </div>
+                <!-- Simpangan Rata-rata -->
+                <div class="glass-card p-5 rounded-lg">
+                    <h4 class="text-white font-semibold mb-2">2. Simpangan Rata-rata (SR)</h4>
+                    <p class="text-sm text-gray-400 mb-3">Rata-rata dari nilai mutlak selisih setiap data dengan mean-nya.</p>
+                    <div class="bg-luxury-dark p-3 rounded border border-luxury-gold/20">
+                        <p class="text-center text-luxury-gold text-lg font-bold">SR = Σ|xi − x̄| / n</p>
+                    </div>
+                </div>
+                <!-- Ragam & Simpangan Baku -->
+                <div class="glass-card p-5 rounded-lg">
+                    <h4 class="text-white font-semibold mb-2">3. Ragam (S²) & Simpangan Baku (S)</h4>
+                    <p class="text-sm text-gray-400 mb-3">Ukuran penyebaran yang paling umum digunakan. Simpangan baku adalah akar dari ragam.</p>
+                    <div class="bg-luxury-dark p-3 rounded border border-luxury-gold/20 space-y-2">
+                        <p class="text-center text-luxury-gold text-lg font-bold">S² = Σ(xi − x̄)² / n</p>
+                        <p class="text-center text-luxury-gold text-lg font-bold">S = √S²</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section E: Studi Kasus -->
+        <section class="mb-12">
+            <h2 class="font-serif text-2xl font-bold text-luxury-gold mb-4 border-b border-gray-800 pb-2">E. Studi Kasus: Analisis Penyebaran Nilai di MAS Diniyah Limo Jurai</h2>
+            <div class="glass-card p-6 rounded-xl border-l-4 border-luxury-gold">
+                <p class="text-white font-semibold mb-3">📌 Kasus: Perbandingan Dua Kelompok Murid</p>
+                <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                    Seorang guru membandingkan nilai ulangan Matematika dari dua kelompok murid:
+                </p>
+                <div class="grid md:grid-cols-2 gap-4 mb-4">
+                    <div class="bg-luxury-dark p-4 rounded-lg">
+                        <p class="text-luxury-gold font-semibold mb-2">Kelompok A:</p>
+                        <p class="text-white font-mono text-sm">75, 76, 77, 78, 79</p>
+                        <p class="text-gray-400 text-xs mt-2">Mean = 77 | J = 4 | SR = 1,2 | S = 1,41</p>
+                    </div>
+                    <div class="bg-luxury-dark p-4 rounded-lg">
+                        <p class="text-luxury-gold font-semibold mb-2">Kelompok B:</p>
+                        <p class="text-white font-mono text-sm">60, 65, 77, 89, 94</p>
+                        <p class="text-gray-400 text-xs mt-2">Mean = 77 | J = 34 | SR = 12,8 | S = 13,56</p>
+                    </div>
+                </div>
+                <p class="text-gray-300 text-sm leading-relaxed">
+                    <strong class="text-white">Analisis:</strong> Kedua kelompok memiliki <em>mean yang sama (77)</em>, tetapi Kelompok A jauh lebih homogen (penyebaran kecil), sedangkan Kelompok B sangat heterogen (penyebaran besar). Guru perlu memberikan perlakuan berbeda: Kelompok A cukup dipertahankan, sedangkan Kelompok B memerlukan pendampingan khusus bagi murid berkinerja rendah dan pengayaan bagi yang berkinerja tinggi.
+                </p>
+            </div>
+        </section>
+
+        <!-- Tabel Perbandingan 1 -->
+        <section class="mb-12">
+            <h2 class="font-serif text-2xl font-bold text-white mb-6 text-center">Tabel Perbandingan: Ukuran Letak vs Ukuran Pemusatan</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse glass-card rounded-xl overflow-hidden">
+                    <thead>
+                        <tr class="bg-luxury-gold/10 border-b border-luxury-gold/30">
+                            <th class="py-4 px-6 text-luxury-gold font-serif text-lg">Aspek</th>
+                            <th class="py-4 px-6 text-white font-semibold">Ukuran Letak</th>
+                            <th class="py-4 px-6 text-white font-semibold">Ukuran Pemusatan</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-300 text-sm">
+                        <tr class="border-b border-gray-800">
+                            <td class="py-4 px-6 font-medium text-white">Fungsi Utama</td>
+                            <td class="py-4 px-6">Mengetahui posisi relatif suatu data</td>
+                            <td class="py-4 px-6">Mengetahui nilai pusat/wakil data</td>
+                        </tr>
+                        <tr class="border-b border-gray-800">
+                            <td class="py-4 px-6 font-medium text-white">Contoh</td>
+                            <td class="py-4 px-6">Kuartil, Desil, Persentil</td>
+                            <td class="py-4 px-6">Mean, Median, Modus</td>
+                        </tr>
+                        <tr class="border-b border-gray-800">
+                            <td class="py-4 px-6 font-medium text-white">Syarat Data</td>
+                            <td class="py-4 px-6">Data harus diurutkan terlebih dahulu</td>
+                            <td class="py-4 px-6">Tidak harus diurutkan (kecuali median)</td>
+                        </tr>
+                        <tr>
+                            <td class="py-4 px-6 font-medium text-white">Aplikasi</td>
+                            <td class="py-4 px-6">Pelaporan persentil tes, boxplot</td>
+                            <td class="py-4 px-6">Rata-rata nilai, analisis umum</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Tabel Perbandingan 2 -->
+        <section class="mb-12">
+            <h2 class="font-serif text-2xl font-bold text-white mb-6 text-center">Tabel Perbandingan: Jenis-Jenis Ukuran Penyebaran</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse glass-card rounded-xl overflow-hidden">
+                    <thead>
+                        <tr class="bg-luxury-gold/10 border-b border-luxury-gold/30">
+                            <th class="py-4 px-6 text-luxury-gold font-serif">Ukuran</th>
+                            <th class="py-4 px-6 text-white font-semibold">Rumus Dasar</th>
+                            <th class="py-4 px-6 text-white font-semibold">Kelebihan</th>
+                            <th class="py-4 px-6 text-white font-semibold">Kekurangan</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-300 text-sm">
+                        <tr class="border-b border-gray-800">
+                            <td class="py-4 px-6 font-medium text-white">Jangkauan (J)</td>
+                            <td class="py-4 px-6 font-mono text-luxury-gold">Xmax − Xmin</td>
+                            <td class="py-4 px-6">Mudah dihitung</td>
+                            <td class="py-4 px-6">Hanya memperhatikan 2 nilai ekstrem</td>
+                        </tr>
+                        <tr class="border-b border-gray-800">
+                            <td class="py-4 px-6 font-medium text-white">Simpangan Rata-rata</td>
+                            <td class="py-4 px-6 font-mono text-luxury-gold">Σ|xi − x̄| / n</td>
+                            <td class="py-4 px-6">Memperhitungkan semua data</td>
+                            <td class="py-4 px-6">Nilai mutlak sulit dikembangkan secara aljabar</td>
+                        </tr>
+                        <tr>
+                            <td class="py-4 px-6 font-medium text-white">Simpangan Baku</td>
+                            <td class="py-4 px-6 font-mono text-luxury-gold">√[Σ(xi − x̄)² / n]</td>
+                            <td class="py-4 px-6">Paling stabil, banyak dipakai</td>
+                            <td class="py-4 px-6">Perhitungan lebih kompleks</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Poin Penting -->
+        <section class="mb-12">
+            <div class="bg-luxury-gold/5 border border-luxury-gold/20 rounded-xl p-8">
+                <h3 class="font-serif text-2xl font-bold text-luxury-gold mb-4 flex items-center gap-2">
+                    <span>💡</span> Poin Penting untuk Ujian
+                </h3>
+                <ul class="space-y-3 text-gray-300">
+                    <li class="flex items-start gap-3">
+                        <span class="text-luxury-gold mt-1">✓</span>
+                        <span>Urutkan data terlebih dahulu sebelum menentukan kuartil, desil, atau persentil.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-luxury-gold mt-1">✓</span>
+                        <span>Pahami bahwa Q2 = Median, dan hubungan Q1, Q2, Q3 dalam boxplot (diagram kotak-garis).</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-luxury-gold mt-1">✓</span>
+                        <span>Kuasai perbedaan jangkauan, simpangan rata-rata, ragam, dan simpangan baku.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-luxury-gold mt-1">✓</span>
+                        <span>Simpangan baku yang kecil menunjukkan data homogen; yang besar menunjukkan data heterogen.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-luxury-gold mt-1">✓</span>
+                        <span>Latih perhitungan manual dengan data tunggal sebelum masuk ke data berkelompok.</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section G -->
+        <section class="mb-12">
+            <h2 class="font-serif text-2xl font-bold text-luxury-gold mb-4 border-b border-gray-800 pb-2">G. Relevansi dalam Kehidupan Sehari-hari</h2>
+            <p class="text-gray-300 leading-relaxed">
+                Ukuran letak dan penyebaran sangat relevan bagi murid dalam kehidupan nyata. Persentil digunakan dalam laporan hasil tes psikologi, ranking akademik, dan analisis pertumbuhan anak. Simpangan baku digunakan dalam dunia keuangan untuk mengukur risiko investasi, dalam industri untuk kontrol kualitas produk, dan dalam olahraga untuk menilai konsistensi atlet. Dengan memahami konsep ini, murid dapat mengambil keputusan yang lebih objektif dan berbasis data.
+            </p>
+        </section>
+
+        <!-- Bottom Navigation -->
+        <div class="flex flex-wrap gap-4 mt-16 pt-8 border-t border-gray-800">
+            <a href="index.html" class="flex items-center gap-2 px-6 py-3 rounded-lg border border-gray-700 hover:border-luxury-gold hover:text-luxury-gold transition-all">
+                <span>🏠</span> Kembali ke Beranda
+            </a>
+            <a href="uji-formatif-2.html" class="flex items-center gap-2 px-6 py-3 rounded-lg btn-luxury text-luxury-dark font-bold shadow-lg shadow-luxury-gold/20">
+                <span>✍️</span> Uji Formatif Bab 2
+            </a>
+            <a href="3.html" class="flex items-center gap-2 px-6 py-3 rounded-lg border border-luxury-gold text-luxury-gold hover:bg-luxury-gold/10 transition-all ml-auto">
+                Bab Selanjutnya →
+            </a>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-luxury-card border-t border-gray-800 py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <h3 class="font-serif text-xl font-bold text-white mb-2">Modul Matematika Kelas XI</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Buku daras untuk murid dan praktisi pendidikan. Teori, praktik, dan aplikasi dalam pembelajaran matematika yang modern dan kontekstual.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-luxury-gold font-semibold mb-3">Navigasi</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="index.html" class="hover:text-white transition-colors">Beranda</a></li>
+                        <li><a href="index.html#tentang" class="hover:text-white transition-colors">Tentang Buku</a></li>
+                        <li><a href="index.html#daftar-pertemuan" class="hover:text-white transition-colors">Daftar Pertemuan</a></li>
+                        <li><a href="index.html#about" class="hover:text-white transition-colors">Penulis</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-luxury-gold font-semibold mb-3">Kontak</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li class="flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            <a href="mailto:sisrirahayu1986@gmail.com" class="hover:text-luxury-gold transition-colors">sisrirahayu1986@gmail.com</a>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                            MAS Diniyah Limo Jurai
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-600 text-xs">
+                <p>&copy; 2026 SISRI RAHAYU, S. Pd., Gr. Hak cipta dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

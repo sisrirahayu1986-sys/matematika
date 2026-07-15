@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul Matematika Kelas XI | SISRI RAHAYU, S. Pd., Gr</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display (Luxury Serif) & Inter (Modern Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Custom Config for Luxury Theme -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        luxury: {
+                            dark: '#0a0e17',
+                            card: '#111827',
+                            gold: '#d4af37',
+                            goldLight: '#f3e5ab',
+                            goldDark: '#aa8c2c',
+                            text: '#e2e8f0'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Luxury Effects */
+        body {
+            background-color: #0a0e17;
+            color: #e2e8f0;
+        }
+        .text-gradient-gold {
+            background: linear-gradient(135deg, #d4af37 0%, #f3e5ab 50%, #aa8c2c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .border-gradient-gold {
+            border: 1px solid transparent;
+            background: linear-gradient(#111827, #111827) padding-box,
+                        linear-gradient(135deg, #d4af37, #aa8c2c) border-box;
+        }
+        .glass-card {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.4s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.6);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -10px rgba(212, 175, 55, 0.15);
+        }
+        .btn-luxury {
+            background: linear-gradient(135deg, #d4af37 0%, #aa8c2c 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-luxury:hover {
+            background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 100%);
+            color: #0a0e17;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- ========================================== -->
+    <!-- HERO SECTION -->
+    <!-- ========================================== -->
+    <header class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Ambient Glow -->
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-luxury-gold/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-900/20 rounded-full blur-3xl"></div>
+
+        <div class="container mx-auto px-6 relative z-10 grid md:grid-cols-2 gap-12 items-center">
+            <!-- Text Content -->
+            <div class="space-y-6 text-center md:text-left">
+                <div class="inline-block px-4 py-1 border border-luxury-gold/30 rounded-full bg-luxury-gold/5">
+                    <span class="text-luxury-gold text-sm font-medium tracking-widest uppercase">Edisi Premium 2026</span>
+                </div>
+                <h1 class="font-serif text-5xl md:text-7xl font-bold leading-tight">
+                    MODUL <br>
+                    <span class="text-gradient-gold">MATEMATIKA</span><br>
+                    KELAS XI
+                </h1>
+                <p class="text-xl text-gray-400 font-light max-w-lg mx-auto md:mx-0">
+                    Panduan komprehensif berbasis kurikulum terbaru, dirancang untuk membangun pemahaman konseptual dan keterampilan pemecahan masalah tingkat tinggi (HOTS).
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start pt-4">
+                    <a href="#daftar-pertemuan" class="btn-luxury text-luxury-dark font-bold py-4 px-8 rounded-lg text-center">
+                        Jelajahi Isi Modul
+                    </a>
+                    <a href="mailto:sisrirahayu1986@gmail.com" class="border border-luxury-gold text-luxury-gold hover:bg-luxury-gold/10 font-medium py-4 px-8 rounded-lg text-center transition-all">
+                        Hubungi Penulis
+                    </a>
+                </div>
+
+                <div class="pt-8 border-t border-gray-800 mt-8">
+                    <p class="text-luxury-gold font-serif text-lg">SISRI RAHAYU, S. Pd., Gr</p>
+                    <p class="text-gray-500 text-sm">Guru Matematika, MAS Diniyah Limo Jurai</p>
+                    <p class="text-gray-600 text-xs mt-1">📧 sisrirahayu1986@gmail.com</p>
+                </div>
+            </div>
+
+            <!-- Book Cover Image -->
+            <div class="relative flex justify-center">
+                <div class="absolute inset-0 bg-luxury-gold/20 blur-3xl rounded-full transform scale-75"></div>
+                <!-- GANTI FILE COVER DI SINI: Pastikan file 'cover-buku.png' ada di folder yang sama -->
+                <img src="cover-buku.png" 
+                     alt="Cover Modul Matematika Kelas XI" 
+                     class="relative w-80 md:w-96 rounded-r-2xl rounded-l-sm shadow-2xl border-l-4 border-luxury-gold/50 transform hover:scale-105 transition-transform duration-500 object-cover"
+                     onerror="this.src='https://placehold.co/400x600/111827/d4af37?text=cover-buku.png\n(Ganti+File+Ini)'">
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- ABOUT AUTHOR -->
+    <!-- ========================================== -->
+    <section class="py-20 bg-luxury-card border-y border-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto glass-card rounded-2xl p-8 md:p-12 flex flex-col md:flex-row items-center gap-8">
+                <!-- GANTI FILE FOTO DI SINI: Pastikan file 'photo-penulis.jpg' ada di folder yang sama -->
+                <img src="photo-penulis.jpg" 
+                     alt="SISRI RAHAYU, S. Pd., Gr" 
+                     class="w-48 h-48 rounded-full object-cover border-4 border-luxury-gold shadow-xl"
+                     onerror="this.src='https://placehold.co/200x200/111827/d4af37?text=photo-penulis.jpg\n(Ganti+File+Ini)'">
+                
+                <div class="text-center md:text-left">
+                    <h2 class="font-serif text-3xl font-bold text-white mb-2">Tentang Penulis</h2>
+                    <h3 class="text-luxury-gold text-xl font-medium mb-4">SISRI RAHAYU, S. Pd., Gr</h3>
+                    <p class="text-gray-400 leading-relaxed mb-4">
+                        Seorang pendidik berdedikasi di <strong>MAS Diniyah Limo Jurai</strong> dengan visi menjadikan matematika bukan sebagai momok, melainkan sebagai bahasa universal untuk memecahkan masalah nyata. Modul ini disusun berdasarkan pengalaman mengajar bertahun-tahun, menggabungkan rigor akademik dengan pendekatan kontekstual yang relevan dengan kehidupan siswa.
+                    </p>
+                    <div class="flex gap-3 justify-center md:justify-start">
+                        <span class="px-3 py-1 bg-luxury-gold/10 text-luxury-gold text-xs rounded-full border border-luxury-gold/20">Guru Penggerak</span>
+                        <span class="px-3 py-1 bg-luxury-gold/10 text-luxury-gold text-xs rounded-full border border-luxury-gold/20">Pengembang Kurikulum</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- JABARAN ISI MENDALAM (Panjang, Contoh, Kasus) -->
+    <!-- ========================================== -->
+    <section class="py-20 container mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="font-serif text-4xl md:text-5xl font-bold mb-4">Deskripsi Mendalam & <span class="text-gradient-gold">Pengayaan</span></h2>
+            <p class="text-gray-400 max-w-2xl mx-auto">Modul ini tidak sekadar kumpulan rumus, melainkan perjalanan logika yang dilengkapi dengan studi kasus nyata dan analisis mendalam.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+            <!-- Jabaran 1 -->
+            <div class="glass-card p-8 rounded-xl">
+                <h3 class="font-serif text-2xl text-luxury-gold mb-4">1. Statistika & Analisis Data</h3>
+                <p class="text-gray-300 mb-4 leading-relaxed">
+                    Pembahasan dimulai dari ukuran pemusatan hingga penyebaran data. Tidak hanya menghitung mean atau median, siswa diajak memahami <em>why</em> di balik angka. 
+                </p>
+                <div class="bg-luxury-dark/50 p-4 rounded-lg border-l-2 border-luxury-gold">
+                    <p class="text-sm font-semibold text-white mb-2">📌 Contoh Kasus Nyata:</p>
+                    <p class="text-sm text-gray-400 italic">"Analisis distribusi nilai ujian siswa MAS Diniyah Limo Jurai selama 3 semester terakhir. Siswa diminta mengidentifikasi outlier (nilai pencilan) dan mengevaluasi apakah metode penilaian guru perlu disesuaikan berdasarkan simpangan baku yang dihasilkan."</p>
+                </div>
+            </div>
+
+            <!-- Jabaran 2 -->
+            <div class="glass-card p-8 rounded-xl">
+                <h3 class="font-serif text-2xl text-luxury-gold mb-4">2. Trigonometri dalam Arsitektur</h3>
+                <p class="text-gray-300 mb-4 leading-relaxed">
+                    Materi jumlah, selisih, dan sudut rangkap disajikan dengan pendekatan visual. Identitas trigonometri dibuktikan secara aljabar dan diverifikasi melalui aplikasi geometris.
+                </p>
+                <div class="bg-luxury-dark/50 p-4 rounded-lg border-l-2 border-luxury-gold">
+                    <p class="text-sm font-semibold text-white mb-2">📌 Contoh Kasus Nyata:</p>
+                    <p class="text-sm text-gray-400 italic">"Perhitungan kemiringan atap dan tinggi menara masjid lokal menggunakan prinsip trigonometri. Siswa mengukur bayangan dan sudut elevasi untuk menentukan tinggi bangunan tanpa alat ukur langsung, mengintegrasikan matematika dengan lingkungan sekitar."</p>
+                </div>
+            </div>
+
+            <!-- Jabaran 3 -->
+            <div class="glass-card p-8 rounded-xl">
+                <h3 class="font-serif text-2xl text-luxury-gold mb-4">3. Turunan & Optimasi</h3>
+                <p class="text-gray-300 mb-4 leading-relaxed">
+                    Konsep limit menuju turunan dijelaskan secara intuitif sebelum masuk ke aturan rantai dan hasil kali. Fokus pada aplikasi turunan untuk mencari nilai maksimum dan minimum.
+                </p>
+                <div class="bg-luxury-dark/50 p-4 rounded-lg border-l-2 border-luxury-gold">
+                    <p class="text-sm font-semibold text-white mb-2">📌 Contoh Kasus Nyata:</p>
+                    <p class="text-sm text-gray-400 italic">"Optimasi keuntungan koperasi sekolah. Diberikan fungsi biaya produksi dan fungsi permintaan, siswa menggunakan turunan pertama untuk menentukan jumlah barang yang harus diproduksi agar keuntungan mencapai titik maksimum (marginal revenue = marginal cost)."</p>
+                </div>
+            </div>
+
+            <!-- Jabaran 4 -->
+            <div class="glass-card p-8 rounded-xl">
+                <h3 class="font-serif text-2xl text-luxury-gold mb-4">4. Peluang & Pengambilan Keputusan</h3>
+                <p class="text-gray-300 mb-4 leading-relaxed">
+                    Dari aturan pencacahan hingga peluang harapan. Materi ini melatih siswa berpikir probabilistik dalam menghadapi ketidakpastian.
+                </p>
+                <div class="bg-luxury-dark/50 p-4 rounded-lg border-l-2 border-luxury-gold">
+                    <p class="text-sm font-semibold text-white mb-2">📌 Contoh Kasus Nyata:</p>
+                    <p class="text-sm text-gray-400 italic">"Analisis risiko dalam permainan tradisional atau keputusan bisnis sederhana. Menghitung nilai harapan (expected value) untuk menentukan apakah suatu keputusan investasi kecil-kecilan secara matematis menguntungkan atau merugikan dalam jangka panjang."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- ANALISIS TABEL PERBANDINGAN -->
+    <!-- ========================================== -->
+    <section class="py-20 bg-luxury-card border-y border-gray-800">
+        <div class="container mx-auto px-6 max-w-5xl">
+            <h2 class="font-serif text-3xl md:text-4xl font-bold text-center mb-12">Analisis Perbandingan <span class="text-gradient-gold">Pendekatan Pembelajaran</span></h2>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b-2 border-luxury-gold">
+                            <th class="py-4 px-6 text-luxury-gold font-serif text-lg">Aspek Penilaian</th>
+                            <th class="py-4 px-6 text-white font-semibold bg-luxury-gold/10 rounded-t-lg">Modul Matematika Kelas XI (Ini)</th>
+                            <th class="py-4 px-6 text-gray-400 font-medium">Buku Teks Konvensional</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-300">
+                        <tr class="border-b border-gray-800 hover:bg-white/5 transition-colors">
+                            <td class="py-4 px-6 font-medium text-white">Pendekatan Kontekstual</td>
+                            <td class="py-4 px-6">Berbasis masalah nyata di lingkungan MAS Diniyah Limo Jurai dan kehidupan sehari-hari.</td>
+                            <td class="py-4 px-6 text-gray-500">Cenderung abstrak dan umum, kurang relevan dengan konteks lokal.</td>
+                        </tr>
+                        <tr class="border-b border-gray-800 hover:bg-white/5 transition-colors">
+                            <td class="py-4 px-6 font-medium text-white">Integrasi Media Digital</td>
+                            <td class="py-4 px-6">Setiap topik kunci dilengkapi tautan video pembelajaran interaktif (QR/Link).</td>
+                            <td class="py-4 px-6 text-gray-500">Hanya teks dan gambar statis, tanpa dukungan multimedia terintegrasi.</td>
+                        </tr>
+                        <tr class="border-b border-gray-800 hover:bg-white/5 transition-colors">
+                            <td class="py-4 px-6 font-medium text-white">Tingkat Kognitif (HOTS)</td>
+                            <td class="py-4 px-6">Soal dirancang untuk analisis, evaluasi, dan kreasi (C4-C6) dengan scaffolding yang jelas.</td>
+                            <td class="py-4 px-6 text-gray-500">Dominan pada level pemahaman dan aplikasi rutin (C1-C3).</td>
+                        </tr>
+                        <tr class="hover:bg-white/5 transition-colors">
+                            <td class="py-4 px-6 font-medium text-white">Desain Visual & Keterbacaan</td>
+                            <td class="py-4 px-6">Layout modern, penggunaan warna yang mengurangi kelelahan mata, dan hierarki informasi yang jelas.</td>
+                            <td class="py-4 px-6 text-gray-500">Padat teks, minim ruang putih (white space), dan desain yang monoton.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- DAFTAR 16 PERTEMUAN -->
+    <!-- ========================================== -->
+    <section id="daftar-pertemuan" class="py-20 container mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="font-serif text-4xl md:text-5xl font-bold mb-4">Struktur <span class="text-gradient-gold">16 Pertemuan</span></h2>
+            <p class="text-gray-400">Klik pada setiap kartu untuk membuka materi atau menonton video penjelasan.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
+            
+            <!-- GENERATOR SCRIPT: Anda dapat mengedit Judul Pertemuan di bawah ini sesuai file yang Anda miliki -->
+            
+            <!-- Pertemuan 1 -->
+            <div class="glass-card p-6 rounded-xl flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-luxury-gold/20 text-luxury-gold text-xs font-bold px-3 py-1 rounded-full">PERTEMUAN 1</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-white mb-2">Statistika: Ukuran Pemusatan Data</h3>
+                    <p class="text-gray-400 text-sm mb-4">Mean, Median, Modus data tunggal dan berkelompok dengan studi kasus data nilai siswa.</p>
+                </div>
+                <div class="space-y-3">
+                    <!-- GANTI LINK VIDEO DI SINI (target="_blank") -->
+                    <a href="https://www.youtube.com/watch?v=CONTOH_LINK_VIDEO_1" target="_blank" class="flex items-center gap-2 text-red-400 hover:text-red-300 text-sm font-medium transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                        Tonton Video Penjelasan
+                    </a>
+                    <a href="1.html" target="_blank" class="block w-full text-center btn-luxury text-luxury-dark font-bold py-2 rounded-lg text-sm">Buka Materi 1.html</a>
+                </div>
+            </div>
+
+            <!-- Pertemuan 2 -->
+            <div class="glass-card p-6 rounded-xl flex flex-col justify-between">
+                <div>
+                    <span class="bg-luxury-gold/20 text-luxury-gold text-xs font-bold px-3 py-1 rounded-full">PERTEMUAN 2</span>
+                    <h3 class="font-serif text-xl font-bold text-white mb-2 mt-4">Statistika: Ukuran Letak & Penyebaran</h3>
+                    <p class="text-gray-400 text-sm mb-4">Kuartil, Desil, Persentil, Simpangan Rata-rata, dan Simpangan Baku.</p>
+                </div>
+                <div class="space-y-3">
+                    <a href="https://www.youtube.com/watch?v=CONTOH_LINK_VIDEO_2" target="_blank" class="flex items-center gap-2 text-red-400 hover:text-red-300 text-sm font-medium transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                        Tonton Video Penjelasan
+                    </a>
+                    <a href="2.html" target="_blank" class="block w-full text-center btn-luxury text-luxury-dark font-bold py-2 rounded-lg text-sm">Buka Materi 2.html</a>
+                </div>
+            </div>
+
+            <!-- Pertemuan 3 -->
+            <div class="glass-card p-6 rounded-xl flex flex-col justify-between">
+                <div>
+                    <span class="bg-luxury-gold/20 text-luxury-gold text-xs font-bold px-3 py-1 rounded-full">PERTEMUAN 3</span>
+                    <h3 class="font-serif text-xl font-bold text-white mb-2 mt-4">Aturan Pencacahan: Permutasi</h3>
+                    <p class="text-gray-400 text-sm mb-4">Prinsip perkalian, faktorial, dan permutasi dengan unsur yang sama/berbeda.</p>
+                </div>
+                <div class="space-y-3">
+                    <a href="https://www.youtube.com/watch?v=CONTOH_LINK_VIDEO_3" target="_blank" class="flex items-center gap-2 text-red-400 hover:text-red-300 text-sm font-medium transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                        Tonton Video Penjelasan
+                    </a>
+                    <a href="3.html" target="_blank" class="block w-full text-center btn-luxury text-luxury-dark font-bold py-2 rounded-lg text-sm">Buka Materi 3.html</a>
+                </div>
+            </div>
+
+            <!-- Pertemuan 4 -->
+            <div class="glass-card p-6 rounded-xl flex flex-col justify-between">
+                <div>
+                    <span class="bg-luxury-gold/20 text-luxury-gold text-xs font-bold px-3 py-1 rounded-full">PERTEMUAN 4</span>
+                    <h3 class="font-serif text-xl font-bold text-white mb-2 mt-4">Aturan Pencacahan: Kombinasi</h3>
+                    <p class="text-gray-400 text-sm mb-4">Perbedaan mendasar permutasi vs kombinasi, dan aplikasi dalam pengambilan sampel.</p>
+                </div>
+                <div class="space-y-3">
+                    <a href="https://www.youtube.com/watch?v=CONTOH_LINK_VIDEO_4" target="_blank" class="flex items-center gap-2 text-red-400 hover:text-red-300 text-sm font-medium transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                        Tonton Video Penjelasan
+                    </a>
+                    <a href="4.html" target="_blank" class="block w-full text-center btn-luxury text-luxury-dark font-bold py-2 rounded-lg text-sm">Buka Materi 4.html</a>
+                </div>
+            </div>
+
+            <!-- Pertemuan 5 -->
+            <div class="glass-card p-6 rounded-xl flex flex-col justify-between">
+                <div>
+                    <span class="bg-luxury-gold/20 text-luxury-gold text-xs font-bold px-3 py-1 rounded-full">PERTEMUAN 5</span>
+                    <h3 class="font-serif text-xl font-bold text-white mb-2 mt-4">Peluang Suatu Kejadian</h3>
+                    <p class="text-gray-400 text-sm mb-4">Ruang sampel, peluang teoritis, frekuensi harapan, dan peluang majemuk.</p>
+                </div>
+                <div class="space-y-3">
+                    <a href="https://www.youtube.com/watch?v=CONTOH_LINK_VIDEO_5" target="_blank" class="flex items-center gap-2 text-red-400 hover:text-red-300 text-sm font-medium transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                        Tonton Video Penjelasan
+                    </a>
+                    <a href="5.html" target="_blank" class="block w-full text-center btn-luxury text-luxury-dark font-bold py-2 rounded-lg text-sm">Buka Materi 5.html</a>
+                </div>
+            </div>
+
+            <!-- Pertemuan 6 -->
+            <div class="glass-card p-6 rounded-xl flex flex-col justify-between">
+                <div>
+                    <span class="bg-luxury-gold/20 text-luxury-gold text-xs font-bold px-3 py-1 rounded-full">PERTEMUAN 6</span>
+                    <h3 class="font-serif text-xl font-bold text-white mb-2 mt-4">Trigonometri: Jumlah & Selisih Sudut</h3>
+                    <p class="text-gray-400 text-sm mb-4">Rumus cos(a±b), sin(a±b), tan(a±b) dan pembuktian identitas dasar.</p>
+                </div>
+                <div class="space-y-3">
+                    <a href="https://www.youtube.com/watch?v=CONTOH_LINK_VIDEO_6" target="_blank" class="flex items-center gap-2 text-red-400 hover:text-red-300 text-sm font-medium transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                        Tonton Video Penjelasan
+                    </a>
+                    <a href="6.html" target="_blank" class="block w-full text-center btn-luxury text-luxury-dark font-bold py-2 rounded-lg text-sm">Buka Materi 6.html</a>
+                </div>
+            </div>
+
+            <!-- Pertemuan 7 -->
+            <div class="glass-card p-6 rounded-xl flex flex-col justify-between">
+                <div>
+                    <span class="bg-luxury-gold/20 text-luxury-gold text-xs font-bold px-3 py-1 rounded-full">PERTEMUAN 7</span>
+                    <h3 class="font-serif text-xl font-bold text-white mb-2 mt-4">Trigonometri: Sudut Rangkap</h3>
+                    <p class="text-gray-400 text-sm mb-4">Penurunan rumus sin(2a), cos(2a), tan(2a) dan aplikasi dalam penyederhanaan bentuk.</p>
+                </div>
+                <div class="space-y-3">
+                    <a href="https://www.youtube.com/watch?v=CONTOH_LINK_VIDEO_7" target="_blank" class="flex items-center gap-2 text-red-400 hover:text-red-300 text-sm font-medium transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                        Tonton Video Penjelasan
+                    </a>
+                    <a href="7.html" target="_blank" class="block w-full text-center btn-luxury text-luxury-dark font-bold py-2 rounded-lg text-sm">Buka Materi 7.html</a>
+                </div>
+            </div>
+
+            <!-- Pertemuan 8: PTS -->
+            <div class="glass-card p-6 rounded-xl flex flex-col justify-between border-luxury-gold border-2">
+                <div>
+                    <span class="bg-luxury-gold text-luxury-dark text-xs font-bold px-3 py-1 rounded-full">PERTEMUAN 8</span>
+                    <h3 class="font-serif text-xl font-bold text-white mb-2 mt-4">Penilaian Tengah Semester (PTS)</h3>
+                    <p class="text-gray-400 text-sm mb-4">Evaluasi komprehensif materi Pertemuan 1 s.d. 7. Dilengkapi dengan kisi-kisi dan rubrik penilaian.</p>
+                </div>
+                <div class="space-y-3">
+                    <a href="8.html" target="_blank" class="block w-full text-center bg-white text-luxury-dark font-bold py-2 rounded-lg text-sm hover:bg-gray-200 transition-colors">Akses Soal & Pembahasan PTS</a>
+                </div>
+            </div>
+
+            <!-- Pertemuan 9 -->
+            <div class="glass-card p-6 rounded-xl flex flex-col justify-between">
+                <div>
+                    <span class="bg-luxury-gold/20 text-luxury-gold text-xs font-bold px-3 py-1 rounded-full">PERTEMUAN 9</span>
+                    <h3 class="font-serif text-xl font-bold text-white mb-2 mt-4">Fungsi Komposisi</h3>
+                    <p class="text-gray-400 text-sm mb-4">Operasi aljabar fungsi, definisi (f o g)(x), dan sifat-sifat fungsi komposisi.</p>
+                </div>
+                <div class="space-y-3">
+                    <a href="https://www.youtube.com/watch?v=CONTOH_LINK_VIDEO_9" target="_blank" class="flex items-center gap-2 text-red-400 hover:text-red-300 text-sm font-medium transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                        Tonton Video Penjelasan
+                    </a>
+                    <a href="9.html" target="_blank" class="block w-full text-center btn-luxury text-luxury-dark font-bold py-2 rounded-lg text-sm">Buka Materi 9.html</a>
+                </div>
+            </div>
+
+            <!-- Pertemuan 10 -->
+            <div class="glass-card p-6 rounded-xl flex flex-col justify-between">
+                <div>
+                    <span class="bg-luxury-gold/20 text-luxury-gold text-xs font-bold px-3 py-1 rounded-full">PERTEMUAN 10</span>
+                    <h3 class="font-serif text-xl font-bold text-white mb-2 mt-4">Fungsi Invers</h3>
+                    <p class="text-gray-400 text-sm mb-4">Menentukan rumus fungsi invers, grafik fungsi invers, dan hubungannya dengan fungsi komposisi.</p>
+                </div>
+                <div class="space-y-3">
+                    <a href="https://www.youtube.com/watch?v=CONTOH_LINK_VIDEO_10" target="_blank" class="flex items-center gap-2 text-red-400 hover:text-red-300 text-sm font-medium transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                        Tonton Video Penjelasan
+                    </a>
+                    <a href="10.html" target="_blank" class="block w-full text-center btn-luxury text-luxury-dark font-bold py-2 rounded-lg text-sm">Buka Materi 10.html</a>
+                </div>
+            </div>
+
+            <!-- Pertemuan 11 -->
+            <div class="glass-card p-6 rounded-xl flex flex-col justify-between">
+                <div>
+                    <span class="bg-luxury-gold/20 text-luxury-gold text-xs font-bold px-3 py-1 rounded-full">PERTEMUAN 11</span>
+                    <h3 class="font-serif text-xl font-bold text-white mb-2 mt-4">Persamaan Lingkaran</h3>
+                    <p class="text-gray-400 text-sm mb-4">Bentuk baku dan umum persamaan lingkaran, serta kedudukan titik dan garis terhadap lingkaran.</p>
+                </div>
+                <div class="space-y-3">
+                    <a href="https://www.youtube.com/watch?v=CONTOH_LINK_VIDEO_11" target="_blank" class="flex items-center gap-2 text-red-400 hover:text-red-300 text-sm font-medium transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                        Tonton Video Penjelasan
+                    </a>
+                    <a href="11.html" target="_blank" class="block w-full text-center btn-luxury text-luxury-dark font-bold py-2 rounded-lg text-sm">Buka Materi 11.html</a>
+                </div>
+            </div>
+
+            <!-- Pertemuan 12 -->
+            <div class="glass-card p-6 rounded-xl flex flex-col justify-between">
+                <div>
+                    <span class="bg-luxury-gold/20 text-luxury-gold text-xs font-bold px-3 py-1 rounded-full">PERTEMUAN 12</span>
+                    <h3 class="font-serif text-xl font-bold text-white mb-2 mt-4">Turunan Fungsi Aljabar</h3>
+                    <p class="text-gray-400 text-sm mb-4">Definisi limit turunan, aturan pangkat, hasil kali, hasil bagi, dan aturan rantai.</p>
+                </div>
+                <div class="space-y-3">
+                    <a href="https://www.youtube.com/watch?v=CONTOH_LINK_VIDEO_12" target="_blank" class="flex items-center gap-2 text-red-400 hover:text-red-300 text-sm font-medium transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                        Tonton Video Penjelasan
+                    </a>
+                    <a href="12.html" target="_blank" class="block w-full text-center btn-luxury text-luxury-dark font-bold py-2 rounded-lg text-sm">Buka Materi 12.html</a>
+                </div>
+            </div>
+
+            <!-- Pertemuan 13 -->
+            <div class="glass-card p-6 rounded-xl flex flex-col justify-between">
+                <div>
+                    <span class="bg-luxury-gold/20 text-luxury-gold text-xs font-bold px-3 py-1 rounded-full">PERTEMUAN 13</span>
+                    <h3 class="font-serif text-xl font-bold text-white mb-2 mt-4">Aplikasi Turunan Fungsi</h3>
+                    <p class="text-gray-400 text-sm mb-4">Fungsi naik/turun, nilai stasioner (maksimum/minimum), dan masalah optimasi geometri.</p>
+                </div>
+                <div class="space-y-3">
+                    <a href="https://www.youtube.com/watch?v=CONTOH_LINK_VIDEO_13" target="_blank" class="flex items-center gap-2 text-red-400 hover:text-red-300 text-sm font-medium transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                        Tonton Video Penjelasan
+                    </a>
+                    <a href="13.html" target="_blank" class="block w-full text-center btn-luxury text-luxury-dark font-bold py-2 rounded-lg text-sm">Buka Materi 13.html</a>
+                </div>
+            </div>
+
+            <!-- Pertemuan 14 -->
+            <div class="glass-card p-6 rounded-xl flex flex-col justify-between">
+                <div>
+                    <span class="bg-luxury-gold/20 text-luxury-gold text-xs font-bold px-3 py-1 rounded-full">PERTEMUAN 14</span>
+                    <h3 class="font-serif text-xl font-bold text-white mb-2 mt-4">Integral Tak Tentu</h3>
+                    <p class="text-gray-400 text-sm mb-4">Konsep anti-turunan, integral bentuk aljabar, dan metode substitusi dasar.</p>
+                </div>
+                <div class="space-y-3">
+                    <a href="https://www.youtube.com/watch?v=CONTOH_LINK_VIDEO_14" target="_blank" class="flex items-center gap-2 text-red-400 hover:text-red-300 text-sm font-medium transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                        Tonton Video Penjelasan
+                    </a>
+                    <a href="14.html" target="_blank" class="block w-full text-center btn-luxury text-luxury-dark font-bold py-2 rounded-lg text-sm">Buka Materi 14.html</a>
+                </div>
+            </div>
+
+            <!-- Pertemuan 15 -->
+            <div class="glass-card p-6 rounded-xl flex flex-col justify-between">
+                <div>
+                    <span class="bg-luxury-gold/20 text-luxury-gold text-xs font-bold px-3 py-1 rounded-full">PERTEMUAN 15</span>
+                    <h3 class="font-serif text-xl font-bold text-white mb-2 mt-4">Integral Tentu & Luas Daerah</h3>
+                    <p class="text-gray-400 text-sm mb-4">Teorema Dasar Kalkulus, sifat-sifat integral tentu, dan perhitungan luas daerah di bawah kurva.</p>
+                </div>
+                <div class="space-y-3">
+                    <a href="https://www.youtube.com/watch?v=CONTOH_LINK_VIDEO_15" target="_blank" class="flex items-center gap-2 text-red-400 hover:text-red-300 text-sm font-medium transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                        Tonton Video Penjelasan
+                    </a>
+                    <a href="15.html" target="_blank" class="block w-full text-center btn-luxury text-luxury-dark font-bold py-2 rounded-lg text-sm">Buka Materi 15.html</a>
+                </div>
+            </div>
+
+            <!-- Pertemuan 16: PAS -->
+            <div class="glass-card p-6 rounded-xl flex flex-col justify-between border-luxury-gold border-2">
+                <div>
+                    <span class="bg-luxury-gold text-luxury-dark text-xs font-bold px-3 py-1 rounded-full">PERTEMUAN 16</span>
+                    <h3 class="font-serif text-xl font-bold text-white mb-2 mt-4">Penilaian Akhir Semester (PAS)</h3>
+                    <p class="text-gray-400 text-sm mb-4">Evaluasi akhir komprehensif seluruh materi semester ganjil/genap. Dilengkapi dengan pembahasan detail.</p>
+                </div>
+                <div class="space-y-3">
+                    <a href="16.html" target="_blank" class="block w-full text-center bg-white text-luxury-dark font-bold py-2 rounded-lg text-sm hover:bg-gray-200 transition-colors">Akses Soal & Pembahasan PAS</a>
+                </div>
+            </div>
+
+        </div>
+        
+        <p class="text-center text-gray-500 text-sm mt-8 italic">
+            *Catatan: Judul pertemuan di atas disusun berdasarkan standar Kurikulum Merdeka/K13 Kelas XI. Anda dapat mengedit teks judul di dalam kode HTML ini sesuai dengan file yang Anda miliki.
+        </p>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- REFERENSI BUKU TERBARU & RIL -->
+    <!-- ========================================== -->
+    <section class="py-20 bg-luxury-card border-t border-gray-800">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h2 class="font-serif text-3xl md:text-4xl font-bold text-center mb-12">Referensi <span class="text-gradient-gold">Ilmiah & Terbaru</span></h2>
+            
+            <div class="space-y-4">
+                <div class="glass-card p-6 rounded-lg flex gap-4 items-start">
+                    <span class="text-luxury-gold font-serif text-2xl font-bold">01</span>
+                    <div>
+                        <h4 class="text-white font-semibold text-lg">Matematika untuk SMA/MA Kelas XI</h4>
+                        <p class="text-gray-400 text-sm">Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi (Kemendikbudristek). Pusat Perbukuan, Jakarta, 2022. (Edisi Kurikulum Merdeka).</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 rounded-lg flex gap-4 items-start">
+                    <span class="text-luxury-gold font-serif text-2xl font-bold">02</span>
+                    <div>
+                        <h4 class="text-white font-semibold text-lg">Calculus: Early Transcendentals (9th Edition)</h4>
+                        <p class="text-gray-400 text-sm">Stewart, J. Cengage Learning, 2020. (Digunakan sebagai referensi pengayaan konsep turunan dan integral untuk tingkat lanjut).</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 rounded-lg flex gap-4 items-start">
+                    <span class="text-luxury-gold font-serif text-2xl font-bold">03</span>
+                    <div>
+                        <h4 class="text-white font-semibold text-lg">Mahir Matematika SMA/MA Kelas 11</h4>
+                        <p class="text-gray-400 text-sm">Susanto, A. Yrama Widya, Bandung, 2023. (Referensi pendukung untuk variasi soal HOTS dan pembahasan langkah demi langkah).</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 rounded-lg flex gap-4 items-start">
+                    <span class="text-luxury-gold font-serif text-2xl font-bold">04</span>
+                    <div>
+                        <h4 class="text-white font-semibold text-lg">Pengembangan Modul Matematika Berbasis Problem Based Learning</h4>
+                        <p class="text-gray-400 text-sm">Novaliyosi, et al. Jurnal Pendidikan Matematika, Vol. 15, No. 2, 2022. (Landasan pedagogis penyusunan studi kasus dalam modul ini).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- FOOTER -->
+    <!-- ========================================== -->
+    <footer class="bg-luxury-dark border-t border-gray-800 py-12">
+        <div class="container mx-auto px-6 text-center">
+            <h3 class="font-serif text-2xl font-bold text-white mb-2">MODUL MATEMATIKA KELAS XI</h3>
+            <p class="text-luxury-gold mb-6">SISRI RAHAYU, S. Pd., Gr</p>
+            
+            <div class="flex flex-col md:flex-row justify-center items-center gap-6 text-gray-400 text-sm mb-8">
+                <span class="flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                    MAS Diniyah Limo Jurai
+                </span>
+                <span class="flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    <a href="mailto:sisrirahayu1986@gmail.com" class="hover:text-luxury-gold transition-colors">sisrirahayu1986@gmail.com</a>
+                </span>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-gray-600 text-xs">
+                <p>&copy; 2026 SISRI RAHAYU, S. Pd., Gr. All rights reserved.</p>
+                <p class="mt-2">Didesain dengan prinsip Modern-Stylish-Luxury untuk pengalaman belajar yang premium.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
